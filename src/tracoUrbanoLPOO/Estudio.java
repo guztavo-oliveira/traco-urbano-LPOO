@@ -7,6 +7,7 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Scanner;
@@ -64,7 +65,7 @@ public class Estudio {
             return;
         }
         String dataNascimentoStr = scanner.nextLine();
-        LocalDateTime dataNascimento = LocalDateTime.parse(dataNascimentoStr + "T00:00:00");
+        LocalDate dataNascimento = LocalDate.parse(dataNascimentoStr);
         Cliente cliente = new Cliente(nome, cpf, telefone, email, dataNascimento);
         clientes.add(cliente);
         cliente.exibirInformacoes();
