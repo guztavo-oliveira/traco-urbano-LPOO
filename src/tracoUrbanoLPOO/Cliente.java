@@ -19,4 +19,16 @@ public class Cliente extends Pessoa {
         System.out.println("Telefone: " + getTelefone());
         System.out.println("Data de Nascimento: " + dataNascimento);
     }
+
+    @Override
+    public String toString() {
+        return "{" +
+                "id='" + getId() + '\'' +
+                ", nome='" + getNome() + '\'' +
+                ", cpf='" + getCpf() + '\'' +
+                ", email='" + getEmail() + '\'' +
+                ", telefone='" + getTelefone() + '\'' +
+                ", dataNascimento=" + dataNascimento +
+                '}';
+    }
 }
