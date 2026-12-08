@@ -1,5 +1,9 @@
 package tracoUrbanoLPOO;
 
+import java.time.Duration;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.Scanner;
 
 public class Menu {
@@ -9,15 +13,24 @@ public class Menu {
     public Menu() {
         this.scanner = new Scanner(System.in);
     }
+    
+    private int lerOpcao() {
+    	 while (true) {
+             try {
+                 return Integer.parseInt(scanner.nextLine().trim());
+             } catch (NumberFormatException e) {
+                 System.out.println("Informe um número válido");
+                 System.out.print("Escolha uma opção: ");
+             }
+         }
+    }
 
     public void executar() {
         int opcao;
 
         do {
             exibirMenu();
-            opcao = scanner.nextInt();
-            scanner.nextLine();
-
+            opcao = lerOpcao();
             switch (opcao) {
                 case 1:
                     menuCadastros();
@@ -121,8 +134,7 @@ public class Menu {
         System.out.println("0. Voltar");
         System.out.print("Escolha uma opção: ");
 
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
+        int opcao = lerOpcao();
 
         switch (opcao) {
             case 1:
@@ -140,6 +152,35 @@ public class Menu {
             default:
                 System.out.println("Opção inválida!");
         }
+    }
+    
+    private void realizarAgendamento() {
+    	System.out.println("\n===== REALIZAR AGENDAMENTO =====");
+
+        DateTimeFormatter formataInicio = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        LocalDateTime inicio = null;
+        while (inicio == null) {
+            System.out.print("Informe a data e hora no formato dd/MM/yyyy HH:mm: ");
+            try {
+                inicio = LocalDateTime.parse(scanner.nextLine().trim(), formataInicio);
+            } catch (DateTimeParseException e) {
+                System.out.println("Formato inválido! Use dd/MM/yyyy HH:mm.");
+            }
+        }
+        
+        int minutos = 0;
+        while (minutos <= 0) {
+            System.out.print("Duração (em minutos): ");
+            try {
+                minutos = Integer.parseInt(scanner.nextLine().trim());
+                if (minutos <= 0) {
+                    System.out.println("A duração deve ser maior que zero.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Informe um número válido!");
+            }
+        }
+        Duration duracao = Duration.ofMinutes(minutos);
     }
 
     private void menuSessoes() {
