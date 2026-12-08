@@ -9,9 +9,11 @@ import java.util.Scanner;
 public class Menu {
 
     private Scanner scanner;
+    private Estudio estudio;
 
     public Menu() {
         this.scanner = new Scanner(System.in);
+        this.estudio = new Estudio();
     }
     
     private int lerOpcao() {
@@ -106,16 +108,46 @@ public class Menu {
 
         switch (opcao) {
             case 1:
+                try {
+                    estudio.cadastrarCliente();
+                } catch (Exception e) {
+                    System.out.println("Erro ao cadastrar cliente: " + e.getMessage());
+                }
                 break;
             case 2:
+                try {
+                    // estudio.cadastrarProfissional();
+                } catch (Exception e) {
+                    System.out.println("Erro ao cadastrar profissional: " + e.getMessage());
+                }
                 break;
             case 3:
+                try {
+                    // estudio.cadastrarProcedimento();
+                } catch (Exception e) {
+                    System.out.println("Erro ao cadastrar procedimento: " + e.getMessage());
+                }
                 break;
             case 4:
+                try {
+                    // estudio.listarClientes();
+                } catch (Exception e) {
+                    System.out.println("Erro ao listar clientes: " + e.getMessage());
+                }
                 break;
             case 5:
+                try {
+                    // estudio.listarProfissionais();
+                } catch (Exception e) {
+                    System.out.println("Erro ao listar profissionais: " + e.getMessage());
+                }
                 break;
             case 6:
+                try {
+                    // estudio.listarProcedimentos();
+                } catch (Exception e) {
+                    System.out.println("Erro ao listar procedimentos: " + e.getMessage());
+                }
                 break;
             case 0:
                 break;
