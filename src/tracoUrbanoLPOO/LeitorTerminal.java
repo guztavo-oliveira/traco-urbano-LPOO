@@ -1,0 +1,109 @@
+package tracoUrbanoLPOO;
+
+import java.time.LocalDate;
+import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
+import java.util.Scanner;
+
+public class LeitorTerminal {
+
+    private Scanner scanner;
+    private DateTimeFormatter formatoData;
+    private DateTimeFormatter formatoDataHora;
+
+    public LeitorTerminal(Scanner scanner) {
+        this.scanner = scanner;
+        this.formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        this.formatoDataHora = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+    }
+
+    public Integer lerInteiro(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            try {
+                int valor = Integer.parseInt(entrada);
+                return valor;
+            } catch (NumberFormatException e) {
+                System.out.println("Informe um número inteiro válido!");
+            }
+        }
+    }
+
+    public Double lerDouble(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim().replace(",", ".");
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            try {
+                double valor = Double.parseDouble(entrada);
+                return valor;
+            } catch (NumberFormatException e) {
+                System.out.println("Informe um valor numérico válido!");
+            }
+        }
+    }
+
+    public LocalDate lerData(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            try {
+                LocalDate data = LocalDate.parse(entrada, formatoData);
+                return data;
+            } catch (DateTimeParseException e) {
+                System.out.println("Data inválida! Use o formato dd/MM/yyyy.");
+            }
+        }
+    }
+
+    public LocalDateTime lerDataHora(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            try {
+                LocalDateTime dataHora = LocalDateTime.parse(entrada, formatoDataHora);
+                return dataHora;
+            } catch (DateTimeParseException e) {
+                System.out.println("Formato inválido! Use dd/MM/yyyy HH:mm.");
+            }
+        }
+    }
+
+    public String lerTexto(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            if (!entrada.isEmpty()) {
+                return entrada;
+            }
+
+            System.out.println("O campo não pode ficar vazio!");
+        }
+    }
+}

@@ -2,22 +2,28 @@ package tracoUrbanoLPOO;
 
 import java.time.Duration;
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 public class Agendamento implements Agendavel {
-    private int id;
+    private String id;
     private LocalDateTime inicio;
     private Duration duracao;
     private double valorCombinado;
     private StatusAgendamento status;
+    private Cliente cliente;
+    private Profissional profissional;
 
-    public Agendamento(LocalDateTime inicio, Duration duracao, double valorCombinado, StatusAgendamento status) {
+    public Agendamento(Cliente cliente, Profissional profissional, LocalDateTime inicio, Duration duracao, double valorCombinado, StatusAgendamento status) {
+        this.id = UUID.randomUUID().toString();
+        this.cliente = cliente;
+        this.profissional = profissional;
         this.inicio = inicio;
         this.duracao = duracao;
         this.valorCombinado = valorCombinado;
         this.status = status;
     }
 
-    public int getId() {
+    public String getId() {
         return id;
     }
 

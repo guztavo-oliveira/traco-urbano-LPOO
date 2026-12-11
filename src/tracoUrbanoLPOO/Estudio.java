@@ -7,8 +7,11 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.nio.file.Paths;
 import java.nio.file.StandardOpenOption;
+import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.time.format.DateTimeFormatter;
+import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.Scanner;
 import java.util.UUID;
@@ -182,5 +185,92 @@ public class Estudio {
 
     public void buscarProfissional(String nome) {
         // Implementação da busca de profissional
+    }
+
+    public void realizarAgendamento() {
+        System.out.println("\n===== REALIZAR AGENDAMENTO =====");
+        System.out.println("(Digite 0 a qualquer momento para voltar)");
+
+        if(clientes.isEmpty()){
+            System.out.println("Não há clientes cadastrados ainda!");
+            return;
+        }
+
+        if(profissionais.isEmpty()){
+            System.out.println("Não há profissionais cadastrados ainda!");
+            return;
+        }
+
+        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
+        LocalDateTime inicio = null;
+
+        while (inicio == null) {
+            System.out.print("Data e hora (dd/MM/yyyy HH:mm): ");
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                System.out.println("Voltando ao menu de agendamentos...");
+                return;
+            }
+
+            try {
+                inicio = LocalDateTime.parse(entrada, formatter);
+            } catch (DateTimeParseException e) {
+                System.out.println("Formato inválido! Use dd/MM/yyyy HH:mm.");
+            }
+        }
+
+        long minutos = 0;
+
+        while (minutos <= 0) {
+            System.out.print("Duração (em minutos): ");
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                System.out.println("Voltando ao menu de agendamentos...");
+                return;
+            }
+
+            try {
+                minutos = Long.parseLong(entrada);
+                if (minutos < 0) {
+                    System.out.println("A duração deve ser maior que zero.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Informe um número válido!");
+            }
+        }
+
+        Duration duracao = Duration.ofMinutes(minutos);
+
+//        if (!agenda.verificarDisponibilidade(inicio, duracao)) {
+//            System.out.println("Horário indisponível! Já existe um agendamento nesse período.");
+//            return;
+//        }
+
+        double valorCombinado = -1;
+
+        while (valorCombinado < 0) {
+            System.out.print("Valor combinado (R$): ");
+            String entrada = scanner.nextLine().trim().replace(",", ".");
+
+            if (entrada.equals("0")) {
+                System.out.println("Voltando ao menu de agendamentos...");
+                return;
+            }
+
+            try {
+                valorCombinado = Double.parseDouble(entrada);
+                if (valorCombinado < 0) {
+                    System.out.println("O valor não pode ser negativo.");
+                }
+            } catch (NumberFormatException e) {
+                System.out.println("Informe um valor válido!");
+            }
+        }
+
+        Agendamento novoAgendamento = new Agendamento(null, null, inicio, duracao, valorCombinado, StatusAgendamento.PENDENTE);
+
+        //agenda.adicionarAgendamento(novo);
     }
 }
