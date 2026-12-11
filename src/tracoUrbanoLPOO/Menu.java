@@ -9,22 +9,21 @@ import java.util.Scanner;
 public class Menu {
 
     private Scanner scanner;
+    private LeitorTerminal leitor;
     private Estudio estudio;
 
     public Menu() {
         this.scanner = new Scanner(System.in);
+        this.leitor = new LeitorTerminal(this.scanner);
         this.estudio = new Estudio();
     }
     
     private int lerOpcao() {
-    	 while (true) {
-             try {
-                 return Integer.parseInt(scanner.nextLine().trim());
-             } catch (NumberFormatException e) {
-                 System.out.println("Informe um número válido");
-                 System.out.print("Escolha uma opção: ");
-             }
-         }
+        Integer opcao = leitor.lerInteiro("Escolha uma opção: ");
+        if (opcao == null) {
+            return 0;
+        }
+        return opcao;
     }
 
     public void executar() {
@@ -89,7 +88,6 @@ public class Menu {
         System.out.println("7. Dados do Sistema");
         System.out.println("0. Sair");
         System.out.println("========================================");
-        System.out.print("Escolha uma opção: ");
     }
 
     private void menuCadastros() {
@@ -101,10 +99,8 @@ public class Menu {
         System.out.println("5. Listar profissionais");
         System.out.println("6. Listar procedimentos");
         System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
 
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
+        int opcao = lerOpcao();
 
         switch (opcao) {
             case 1:
@@ -164,12 +160,12 @@ public class Menu {
         System.out.println("4. Consultar disponibilidade");
         System.out.println("5. Consultar próximos agendamentos");
         System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
 
         int opcao = lerOpcao();
 
         switch (opcao) {
             case 1:
+                estudio.realizarAgendamento();
                 break;
             case 2:
                 break;
@@ -185,35 +181,6 @@ public class Menu {
                 System.out.println("Opção inválida!");
         }
     }
-    
-    private void realizarAgendamento() {
-    	System.out.println("\n===== REALIZAR AGENDAMENTO =====");
-
-        DateTimeFormatter formataInicio = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-        LocalDateTime inicio = null;
-        while (inicio == null) {
-            System.out.print("Informe a data e hora no formato dd/MM/yyyy HH:mm: ");
-            try {
-                inicio = LocalDateTime.parse(scanner.nextLine().trim(), formataInicio);
-            } catch (DateTimeParseException e) {
-                System.out.println("Formato inválido! Use dd/MM/yyyy HH:mm.");
-            }
-        }
-        
-        int minutos = 0;
-        while (minutos <= 0) {
-            System.out.print("Duração (em minutos): ");
-            try {
-                minutos = Integer.parseInt(scanner.nextLine().trim());
-                if (minutos <= 0) {
-                    System.out.println("A duração deve ser maior que zero.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Informe um número válido!");
-            }
-        }
-        Duration duracao = Duration.ofMinutes(minutos);
-    }
 
     private void menuSessoes() {
         System.out.println("\n===== SESSÕES =====");
@@ -221,10 +188,8 @@ public class Menu {
         System.out.println("2. Histórico de sessões por cliente");
         System.out.println("3. Consultar sessões por profissional");
         System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
 
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
+        int opcao = lerOpcao();
 
         switch (opcao) {
             case 1:
@@ -248,10 +213,8 @@ public class Menu {
         System.out.println("4. Recusar orçamento");
         System.out.println("5. Consultar orçamentos pendentes");
         System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
 
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
+        int opcao = lerOpcao();
 
         switch (opcao) {
             case 1:
@@ -277,10 +240,8 @@ public class Menu {
         System.out.println("2. Consultar retornos pendentes");
         System.out.println("3. Cancelar retorno");
         System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
 
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
+        int opcao = lerOpcao();
 
         switch (opcao) {
             case 1:
@@ -306,10 +267,8 @@ public class Menu {
         System.out.println("6. Procedimentos mais realizados");
         System.out.println("7. Retornos pendentes");
         System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
 
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
+        int opcao = lerOpcao();
 
         switch (opcao) {
             case 1:
@@ -338,10 +297,8 @@ public class Menu {
         System.out.println("1. Salvar dados");
         System.out.println("2. Carregar dados");
         System.out.println("0. Voltar");
-        System.out.print("Escolha uma opção: ");
 
-        int opcao = scanner.nextInt();
-        scanner.nextLine();
+        int opcao = lerOpcao();
 
         switch (opcao) {
             case 1:

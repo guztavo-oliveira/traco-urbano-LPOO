@@ -41,7 +41,7 @@ public class Agenda {
     }
 
     public boolean verificarDisponibilidade(LocalDateTime inicio, Duration duracao) {
-        Agendamento novoAgendamento = new Agendamento(inicio, duracao, 0, StatusAgendamento.PENDENTE);
+        Agendamento novoAgendamento = new Agendamento(null, null, inicio, duracao, 0, StatusAgendamento.PENDENTE);
         for (Agendamento a : agendamentos) {
             if (a.conflitaCom(novoAgendamento)) {
                 return false;
