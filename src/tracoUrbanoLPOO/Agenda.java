@@ -1,52 +1,74 @@
 package tracoUrbanoLPOO;
 
 import java.time.Duration;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
 public class Agenda {
-    private ArrayList<Agendamento> agendamentos;
+    private ArrayList<Agendavel> agendaveis;
 
     public Agenda() {
-        this.agendamentos = new ArrayList<>();
+        this.agendaveis = new ArrayList<>();
     }
 
-    public void adicionarAgendamento(Agendamento agendamento) {
-        for (Agendamento a : agendamentos) {
-            if (a.conflitaCom(agendamento)) {
-                System.out.println("Conflito de horário com outro agendamento.");
-                return;
-            }
-        }
-        agendamentos.add(agendamento);
-        System.out.println("Agendamento adicionado com sucesso.");
+    public void adicionar(Agendavel agendavel) throws ConflitoHorarioException {
+        ValidadorAgendamento validador = new ValidadorAgendamento();
+        validador.validar(agendavel, agendaveis);
+        agendaveis.add(agendavel);
     }
 
-    public void removerAgendamento(Agendamento agendamento) {
-        if (agendamentos.remove(agendamento)) {
-            System.out.println("Agendamento removido com sucesso.");
-        } else {
-            System.out.println("Agendamento não encontrado.");
-        }
+    public void remover(Agendavel agendavel) {
+        agendaveis.remove(agendavel);
     }
 
-    public ArrayList<Agendamento> consultarPorData(LocalDateTime data) {
-        ArrayList<Agendamento> resultados = new ArrayList<>();
-        for (Agendamento a : agendamentos) {
-            if (a.getInicio().toLocalDate().equals(data.toLocalDate())) {
-                resultados.add(a);
+    public ArrayList<Agendavel> consultarPorData(LocalDate data) {
+        ArrayList<Agendavel> resultados = new ArrayList<>();
+
+        for (Agendavel agendavel : agendaveis) {
+            if (agendavel.getInicio().toLocalDate().equals(data)) {
+                resultados.add(agendavel);
             }
         }
         return resultados;
     }
 
     public boolean verificarDisponibilidade(LocalDateTime inicio, Duration duracao) {
-        Agendamento novoAgendamento = new Agendamento(null, null, inicio, duracao, 0, StatusAgendamento.PENDENTE);
-        for (Agendamento a : agendamentos) {
-            if (a.conflitaCom(novoAgendamento)) {
-                return false;
+        Agendavel horarioDesejado = new HorarioDaAgenda(inicio, duracao);
+        ValidadorAgendamento validador = new ValidadorAgendamento();
+        return !validador.verificarConflito(horarioDesejado, agendaveis);
+    }
+
+    public ArrayList<Agendavel> getAgendaveis() {
+        return new ArrayList<>(agendaveis);
+    }
+
+    private static class HorarioDaAgenda implements Agendavel {
+        private LocalDateTime inicio;
+        private Duration duracao;
+
+        public HorarioDaAgenda(LocalDateTime inicio, Duration duracao) {
+            if (inicio == null || duracao == null || duracao.isNegative()
+                    || duracao.isZero()) {
+                throw new IllegalArgumentException("Horário inválido.");
             }
+
+            this.inicio = inicio;
+            this.duracao = duracao;
         }
-        return true;
+
+        @Override
+        public LocalDateTime getInicio() {
+            return inicio;
+        }
+
+        @Override
+        public Duration getDuracao() {
+            return duracao;
+        }
+
+        @Override
+        public void cancelar() {
+        }
     }
 }

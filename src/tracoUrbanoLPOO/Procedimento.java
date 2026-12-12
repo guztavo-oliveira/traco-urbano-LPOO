@@ -9,6 +9,12 @@ public abstract class Procedimento {
 	private Duration duracaoEstimada;
 	
 	public Procedimento(String id, String nome, double valorBase, Duration duracaoEstimada) {
+		if (id == null || id.isBlank() || nome == null || nome.isBlank()
+				|| valorBase < 0 || duracaoEstimada == null
+				|| duracaoEstimada.isNegative() || duracaoEstimada.isZero()) {
+			throw new IllegalArgumentException("Dados do procedimento inválidos.");
+		}
+
 		this.id = id;
 		this.nome = nome;
 		this.valorBase = valorBase;
@@ -28,6 +34,10 @@ public abstract class Procedimento {
 	}
 
 	public void setNome(String nome) {
+		if (nome == null || nome.isBlank()) {
+			throw new IllegalArgumentException("O nome do procedimento é obrigatório.");
+		}
+
 		this.nome = nome;
 	}
 
@@ -36,6 +46,10 @@ public abstract class Procedimento {
 	}
 
 	public void setValorBase(double valorBase) {
+		if (valorBase < 0) {
+			throw new IllegalArgumentException("O valor base não pode ser negativo.");
+		}
+
 		this.valorBase = valorBase;
 	}
 
@@ -44,6 +58,11 @@ public abstract class Procedimento {
 	}
 
 	public void setDuracaoEstimada(Duration duracaoEstimada) {
+		if (duracaoEstimada == null || duracaoEstimada.isNegative()
+				|| duracaoEstimada.isZero()) {
+			throw new IllegalArgumentException("A duração estimada deve ser positiva.");
+		}
+
 		this.duracaoEstimada = duracaoEstimada;
 	}
 
