@@ -56,4 +56,9 @@ public class Tatuagem extends Procedimento {
     public String getTipo() {
         return "Tatuagem";
     }
+
+	@Override
+	public String gerarLinhaArquivo() {
+		return super.gerarLinhaArquivo() + ";" + tamanhoCm + ";" + colorida;
+	}
 }

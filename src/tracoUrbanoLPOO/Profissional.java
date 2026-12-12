@@ -50,6 +50,10 @@ public class Profissional extends Pessoa {
         return valorServico * percentualComissao / 100;
     }
 
+    public String gerarLinhaArquivo() {
+        return super.gerarLinhaArquivo() + ";" + especialidade + ";" + percentualComissao;
+    }
+
     @Override
     public void exibirInformacoes() {
         System.out.println("Nome: " + getNome());

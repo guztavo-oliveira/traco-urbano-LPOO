@@ -66,6 +66,12 @@ public abstract class Procedimento {
 		this.duracaoEstimada = duracaoEstimada;
 	}
 
+	public String gerarLinhaArquivo() {
+		return id + ";" + getTipo() + ";" + nome + ";" + valorBase + ";"
+				+ duracaoEstimada.toMinutes() + ";" + calcularValor() + ";"
+				+ getDiasParaRetorno();
+	}
+
 	public abstract double calcularValor();
 	
 	public abstract int getDiasParaRetorno();

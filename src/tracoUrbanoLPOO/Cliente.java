@@ -17,7 +17,6 @@ public class Cliente extends Pessoa {
         if (dataNascimento == null || dataNascimento.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("Data de nascimento inválida.");
         }
-
         this.dataNascimento = dataNascimento;
     }
 
@@ -41,6 +40,10 @@ public class Cliente extends Pessoa {
         System.out.println("Email: " + getEmail());
         System.out.println("Telefone: " + getTelefone());
         System.out.println("Data de Nascimento: " + dataNascimento);
+    }
+
+    public String gerarLinhaArquivo() {
+        return super.gerarLinhaArquivo() + ";" + dataNascimento;
     }
 
     @Override
