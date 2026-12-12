@@ -67,5 +67,9 @@ public abstract class Pessoa {
 
     public abstract String getPapel();
 
+    public String gerarLinhaArquivo() {
+        return id + ";" + nome + ";" + cpf + ";" + telefone + ";" + email;
+    }
+
     public abstract void exibirInformacoes();
 }

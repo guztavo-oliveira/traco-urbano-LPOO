@@ -40,4 +40,9 @@ public class Retoque extends Procedimento {
     public String getTipo() {
         return "Retoque";
     }
+
+	@Override
+	public String gerarLinhaArquivo() {
+		return super.gerarLinhaArquivo() + ";" + descricao;
+	}
 }

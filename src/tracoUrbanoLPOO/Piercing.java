@@ -40,4 +40,9 @@ public class Piercing extends Procedimento {
     public String getTipo() {
         return "Piercing";
     }
+
+	@Override
+	public String gerarLinhaArquivo() {
+		return super.gerarLinhaArquivo() + ";" + valorJoia;
+	}
 }

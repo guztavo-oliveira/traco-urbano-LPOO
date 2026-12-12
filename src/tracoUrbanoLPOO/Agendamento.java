@@ -95,6 +95,14 @@ public class Agendamento implements Agendavel {
         status = StatusAgendamento.CONCLUIDO;
     }
 
+    public String gerarLinhaArquivo() {
+        String idCliente = cliente == null ? "" : cliente.getId();
+        String idProfissional = profissional == null ? "" : profissional.getId();
+
+        return id + ";" + idCliente + ";" + idProfissional + ";"
+                + inicio + ";" + duracao + ";" + valorCombinado + ";" + status.name();
+    }
+
     @Override
     public void cancelar() {
         if (status == StatusAgendamento.CONCLUIDO) {
