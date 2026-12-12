@@ -14,7 +14,15 @@ public class Agendamento implements Agendavel {
     private Profissional profissional;
 
     public Agendamento(Cliente cliente, Profissional profissional, LocalDateTime inicio, Duration duracao, double valorCombinado, StatusAgendamento status) {
-        this.id = UUID.randomUUID().toString();
+        this(UUID.randomUUID().toString(), cliente, profissional, inicio, duracao,
+                valorCombinado, status);
+    }
+
+    public Agendamento(String id, Cliente cliente, Profissional profissional,
+            LocalDateTime inicio, Duration duracao, double valorCombinado,
+            StatusAgendamento status) {
+        validarDados(id, inicio, duracao, valorCombinado, status);
+        this.id = id;
         this.cliente = cliente;
         this.profissional = profissional;
         this.inicio = inicio;
@@ -23,29 +31,44 @@ public class Agendamento implements Agendavel {
         this.status = status;
     }
 
+    private void validarDados(String id, LocalDateTime inicio, Duration duracao,
+            double valorCombinado, StatusAgendamento status) {
+        if (id == null || id.isBlank() || inicio == null || duracao == null
+                || duracao.isZero() || duracao.isNegative()
+                || valorCombinado < 0 || status == null) {
+            throw new IllegalArgumentException("Dados do agendamento inválidos.");
+        }
+    }
+
     public String getId() {
         return id;
     }
 
-    public void getFim() {
-        LocalDateTime fim = inicio.plus(duracao);
-        System.out.println("Fim do agendamento: " + fim);
+    public Cliente getCliente() {
+        return cliente;
     }
 
-    public boolean conflitaCom(Agendamento outroAgendamento) {
-        LocalDateTime fim = inicio.plus(duracao);
-        LocalDateTime outroFim = outroAgendamento.getInicio().plus(outroAgendamento.getDuracao());
-
-        return (inicio.isBefore(outroFim) && fim.isAfter(outroAgendamento.getInicio()));
+    public Profissional getProfissional() {
+        return profissional;
     }
 
-    public LocalDateTime getTempoRestante() {
-        LocalDateTime agora = LocalDateTime.now();
-        LocalDateTime fim = inicio.plus(duracao);
-        if (agora.isAfter(fim)) {
-            return null; 
+    public LocalDateTime getFim() {
+        return inicio.plus(duracao);
+    }
+
+    public boolean conflitaCom(Agendavel outroAgendavel) {
+        return inicio.isBefore(outroAgendavel.getInicio().plus(outroAgendavel.getDuracao()))
+                && getFim().isAfter(outroAgendavel.getInicio());
+    }
+
+    public Duration getTempoRestante() {
+        Duration restante = Duration.between(LocalDateTime.now(), inicio);
+
+        if (restante.isNegative()) {
+            return Duration.ZERO;
         }
-        return Duration.between(agora, fim).toHours() > 0 ? agora.plus(Duration.between(agora, fim)) : null;
+
+        return restante;
     }
 
     public LocalDateTime getInicio() {
@@ -64,9 +87,24 @@ public class Agendamento implements Agendavel {
         return status;
     }
 
+    public void concluir() {
+        if (status == StatusAgendamento.CANCELADO) {
+            throw new IllegalStateException("Não é possível concluir um agendamento cancelado.");
+        }
+
+        status = StatusAgendamento.CONCLUIDO;
+    }
+
     @Override
-    public void cancelarAgendamento() {
+    public void cancelar() {
+        if (status == StatusAgendamento.CONCLUIDO) {
+            throw new IllegalStateException("Não é possível cancelar um agendamento concluído.");
+        }
+
         this.status = StatusAgendamento.CANCELADO;
-        System.out.println("Agendamento cancelado.");
+    }
+
+    public void cancelarAgendamento() {
+        cancelar();
     }
 }

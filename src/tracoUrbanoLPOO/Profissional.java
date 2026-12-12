@@ -8,7 +8,18 @@ public class Profissional extends Pessoa {
     private Agenda agenda;
 
     public Profissional(String nome, String cpf, String telefone, String email, String especialidade, double percentualComissao) {
-        super(UUID.randomUUID().toString(), nome, cpf, telefone, email);
+        this(UUID.randomUUID().toString(), nome, cpf, telefone, email,
+                especialidade, percentualComissao);
+    }
+
+    public Profissional(String id, String nome, String cpf, String telefone,
+            String email, String especialidade, double percentualComissao) {
+        super(id, nome, cpf, telefone, email);
+        if (especialidade == null || especialidade.isBlank()
+                || percentualComissao < 0 || percentualComissao > 100) {
+            throw new IllegalArgumentException("Dados do profissional inválidos.");
+        }
+
         this.especialidade = especialidade;
         this.percentualComissao = percentualComissao;
         this.agenda = new Agenda();
@@ -22,13 +33,21 @@ public class Profissional extends Pessoa {
         return especialidade;
     }
 
-    public void getPapel() {
-        System.out.println("Papel: Profissional");
+    @Override
+    public String getPapel() {
+        return "Profissional";
     }
 
-    public void calcularComissao(double valorServico) {
-        double comissao = valorServico * (percentualComissao / 100);
-        System.out.println("Comissão: R$ " + comissao);
+    public double getPercentualComissao() {
+        return percentualComissao;
+    }
+
+    public double calcularComissao(double valorServico) {
+        if (valorServico < 0) {
+            throw new IllegalArgumentException("O valor do serviço não pode ser negativo.");
+        }
+
+        return valorServico * percentualComissao / 100;
     }
 
     @Override

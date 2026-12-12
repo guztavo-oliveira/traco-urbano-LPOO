@@ -8,6 +8,12 @@ public abstract class Pessoa {
     private String email;
 
     public Pessoa(String id, String nome, String cpf, String telefone, String email) {
+        if (id == null || id.isBlank() || nome == null || nome.isBlank()
+                || cpf == null || cpf.isBlank() || telefone == null
+                || telefone.isBlank() || email == null || email.isBlank()) {
+            throw new IllegalArgumentException("Dados da pessoa inválidos.");
+        }
+
         this.id = id;
         this.nome = nome;
         this.cpf = cpf;
@@ -24,6 +30,10 @@ public abstract class Pessoa {
     }
 
     public void setNome(String nome) {
+        if (nome == null || nome.isBlank()) {
+            throw new IllegalArgumentException("O nome é obrigatório.");
+        }
+
         this.nome = nome;
     }
 
@@ -36,6 +46,10 @@ public abstract class Pessoa {
     }
 
     public void setTelefone(String telefone) {
+        if (telefone == null || telefone.isBlank()) {
+            throw new IllegalArgumentException("O telefone é obrigatório.");
+        }
+
         this.telefone = telefone;
     }
 
@@ -44,12 +58,14 @@ public abstract class Pessoa {
     }
 
     public void setEmail(String email) {
+        if (email == null || email.isBlank()) {
+            throw new IllegalArgumentException("O e-mail é obrigatório.");
+        }
+
         this.email = email;
     }
 
-    public void getPapel() {
-        System.out.println("Papel: " + this.getClass().getSimpleName());
-    }
+    public abstract String getPapel();
 
     public abstract void exibirInformacoes();
 }
