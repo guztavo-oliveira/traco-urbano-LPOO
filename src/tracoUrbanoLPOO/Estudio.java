@@ -1,259 +1,416 @@
 package tracoUrbanoLPOO;
 
-import java.time.Duration;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
-import java.util.Scanner;
 
 public class Estudio {
     private ArrayList<Cliente> clientes;
     private ArrayList<Profissional> profissionais;
     private ArrayList<Procedimento> procedimentos;
     private ArrayList<Agendamento> agendamentos;
-    private EstudioArquivo arquivoDados;
-    private Scanner scanner;
+    private ArrayList<Sessao> sessoes;
+    private ArrayList<Orcamento> orcamentos;
+    private ArrayList<Retorno> retornos;
 
     public Estudio() {
         clientes = new ArrayList<>();
         profissionais = new ArrayList<>();
         procedimentos = new ArrayList<>();
         agendamentos = new ArrayList<>();
-        arquivoDados = new EstudioArquivo();
-        scanner = new Scanner(System.in);
-        arquivoDados.carregarDados(clientes, profissionais, procedimentos, agendamentos);
+        sessoes = new ArrayList<>();
+        orcamentos = new ArrayList<>();
+        retornos = new ArrayList<>();
     }
 
-    public void cadastrarCliente(Cliente cliente) {
+    public void cadastrarCliente(Cliente cliente) throws DadosInvalidosException {
         if (cliente == null) {
-            System.out.println("Não foi possível cadastrar um cliente vazio.");
-            return;
+            throw new DadosInvalidosException("O cliente é obrigatório.");
         }
 
-        if (!textoPreenchido(cliente.getNome())
-                || !textoPreenchido(cliente.getCpf())
-                || !textoPreenchido(cliente.getTelefone())
-                || !textoPreenchido(cliente.getEmail())
-                || cliente.getDataNascimento() == null) {
-            System.out.println("Não foi possível cadastrar: preencha todos os dados do cliente.");
-            return;
-        }
-
-        if (cliente.getDataNascimento().isAfter(LocalDate.now())) {
-            System.out.println("Não foi possível cadastrar: a data de nascimento não pode ser futura.");
-            return;
-        }
-
-        for (Cliente clienteCadastrado : clientes) {
-            if (clienteCadastrado.getCpf().equals(cliente.getCpf())) {
-                System.out.println("Já existe um cliente cadastrado com esse CPF.");
-                return;
-            }
+        if (buscarClientePorCpf(cliente.getCpf()) != null) {
+            throw new DadosInvalidosException(
+                    "Já existe um cliente cadastrado com este CPF.");
         }
 
         clientes.add(cliente);
-        arquivoDados.salvarCliente(cliente);
-        System.out.println("Cliente cadastrado com sucesso!");
     }
 
-    public void cadastrarProfissional(Profissional profissional) {
+    public void cadastrarProfissional(Profissional profissional)
+            throws DadosInvalidosException {
         if (profissional == null) {
-            System.out.println("Não foi possível cadastrar um profissional vazio.");
-            return;
+            throw new DadosInvalidosException("O profissional é obrigatório.");
         }
 
-        if (!textoPreenchido(profissional.getNome())
-                || !textoPreenchido(profissional.getCpf())
-                || !textoPreenchido(profissional.getTelefone())
-                || !textoPreenchido(profissional.getEmail())
-                || !textoPreenchido(profissional.getEspecialidade())) {
-            System.out.println("Não foi possível cadastrar: preencha todos os dados do profissional.");
-            return;
-        }
-
-        for (Profissional profissionalCadastrado : profissionais) {
-            if (profissionalCadastrado.getCpf().equals(profissional.getCpf())) {
-                System.out.println("Já existe um profissional cadastrado com esse CPF.");
-                return;
-            }
+        if (buscarProfissionalPorCpf(profissional.getCpf()) != null) {
+            throw new DadosInvalidosException(
+                    "Já existe um profissional cadastrado com este CPF.");
         }
 
         profissionais.add(profissional);
-        arquivoDados.salvarProfissional(profissional);
-        System.out.println("Profissional cadastrado com sucesso!");
     }
 
-    public void cadastrarProcedimento(Procedimento procedimento) {
+    public void cadastrarProcedimento(Procedimento procedimento)
+            throws DadosInvalidosException {
         if (procedimento == null) {
-            System.out.println("Não foi possível cadastrar um procedimento vazio.");
-            return;
+            throw new DadosInvalidosException("O procedimento é obrigatório.");
         }
 
-        if (!textoPreenchido(procedimento.getNome())) {
-            System.out.println("Não foi possível cadastrar: informe o nome do procedimento.");
-            return;
-        }
-
-        if (procedimento.getValorBase() < 0) {
-            System.out.println("Não foi possível cadastrar: o valor não pode ser negativo.");
-            return;
-        }
-
-        if (procedimento.getDuracaoEstimada() == null
-                || procedimento.getDuracaoEstimada().isZero()
-                || procedimento.getDuracaoEstimada().isNegative()) {
-            System.out.println("Não foi possível cadastrar: a duração deve ser maior que zero.");
-            return;
+        if (buscarProcedimentoPorNome(procedimento.getNome()) != null) {
+            throw new DadosInvalidosException(
+                    "Já existe um procedimento cadastrado com este nome.");
         }
 
         procedimentos.add(procedimento);
-        arquivoDados.salvarProcedimento(procedimento);
-        System.out.println("Procedimento cadastrado com sucesso!");
     }
 
-    public void agendar(Agendamento agendamento) {
-        if (agendamento == null) {
-            System.out.println("Não foi possível cadastrar um agendamento vazio.");
-            return;
+    public Cliente buscarCliente(String id)
+            throws RegistroNaoEncontradoException {
+        Cliente cliente = buscarClientePorId(id);
+
+        if (cliente == null) {
+            throw new RegistroNaoEncontradoException("Cliente não encontrado.");
         }
 
-        if (agendamento.getInicio() == null
-                || agendamento.getDuracao() == null
-                || agendamento.getDuracao().isZero()
-                || agendamento.getDuracao().isNegative()
-                || agendamento.getValorCombinado() < 0
-                || agendamento.getStatus() == null) {
-            System.out.println("Não foi possível cadastrar: os dados do agendamento são inválidos.");
-            return;
+        return cliente;
+    }
+
+    public Profissional buscarProfissional(String id)
+            throws RegistroNaoEncontradoException {
+        Profissional profissional = buscarProfissionalPorId(id);
+
+        if (profissional == null) {
+            throw new RegistroNaoEncontradoException(
+                    "Profissional não encontrado.");
         }
+
+        return profissional;
+    }
+
+    public Procedimento buscarProcedimento(String id)
+            throws RegistroNaoEncontradoException {
+        Procedimento procedimento = buscarProcedimentoPorId(id);
+
+        if (procedimento == null) {
+            throw new RegistroNaoEncontradoException(
+                    "Procedimento não encontrado.");
+        }
+
+        return procedimento;
+    }
+
+    public Agendamento buscarAgendamento(String id)
+            throws RegistroNaoEncontradoException {
+        Agendamento agendamento = buscarAgendamentoPorId(id);
+
+        if (agendamento == null) {
+            throw new RegistroNaoEncontradoException(
+                    "Agendamento não encontrado.");
+        }
+
+        return agendamento;
+    }
+
+    public Sessao buscarSessao(String id)
+            throws RegistroNaoEncontradoException {
+        Sessao sessao = buscarSessaoPorId(id);
+
+        if (sessao == null) {
+            throw new RegistroNaoEncontradoException("Sessão não encontrada.");
+        }
+
+        return sessao;
+    }
+
+    public Orcamento buscarOrcamento(String id)
+            throws RegistroNaoEncontradoException {
+        Orcamento orcamento = buscarOrcamentoPorId(id);
+
+        if (orcamento == null) {
+            throw new RegistroNaoEncontradoException(
+                    "Orçamento não encontrado.");
+        }
+
+        return orcamento;
+    }
+
+    public Retorno buscarRetorno(String id)
+            throws RegistroNaoEncontradoException {
+        Retorno retorno = buscarRetornoPorId(id);
+
+        if (retorno == null) {
+            throw new RegistroNaoEncontradoException("Retorno não encontrado.");
+        }
+
+        return retorno;
+    }
+
+    public void agendar(Agendamento agendamento)
+            throws DadosInvalidosException, ConflitoHorarioException {
+        if (agendamento == null) {
+            throw new DadosInvalidosException("O agendamento é obrigatório.");
+        }
+
+        if (agendamento.getInicio().isBefore(LocalDateTime.now())) {
+            throw new DadosInvalidosException(
+                    "Não é possível agendar em uma data passada.");
+        }
+
+        if (agendamento.getStatus() != StatusAgendamento.AGENDADO) {
+            throw new DadosInvalidosException(
+                    "O agendamento deve estar com status agendado.");
+        }
+
+        if (buscarAgendamentoPorId(agendamento.getId()) != null) {
+            throw new DadosInvalidosException(
+                    "Este agendamento já foi registrado.");
+        }
+
+        Profissional profissional = agendamento.getProfissional();
+        profissional.getAgenda().adicionar(agendamento);
 
         agendamentos.add(agendamento);
-        arquivoDados.salvarAgendamento(agendamento);
-        System.out.println("Agendamento cadastrado com sucesso!");
     }
 
-    public void buscarCliente(String nome) {
-        if (!textoPreenchido(nome)) {
-            System.out.println("Informe o nome do cliente para a busca.");
-            return;
+    public void cancelarAgendamento(String id)
+            throws RegistroNaoEncontradoException, OperacaoInvalidaException {
+        Agendamento agendamento = buscarAgendamento(id);
+
+        if (agendamento.getStatus() != StatusAgendamento.AGENDADO) {
+            throw new OperacaoInvalidaException(
+                    "Somente agendamentos agendados podem ser cancelados.");
         }
 
+        agendamento.cancelar();
+        agendamento.getProfissional().getAgenda().remover(agendamento);
+    }
+
+    public void registrarSessao(Sessao sessao)
+            throws RegistroNaoEncontradoException, OperacaoInvalidaException,
+            DadosInvalidosException {
+        if (sessao == null || sessao.getAgendamento() == null) {
+            throw new DadosInvalidosException(
+                    "A sessão e o agendamento são obrigatórios.");
+        }
+
+        Agendamento agendamento = buscarAgendamento(
+                sessao.getAgendamento().getId());
+
+        if (agendamento.getStatus() != StatusAgendamento.AGENDADO) {
+            throw new OperacaoInvalidaException(
+                    "O agendamento não está disponível para registrar sessão.");
+        }
+
+        if (sessao.getItens().isEmpty()) {
+            throw new DadosInvalidosException(
+                    "A sessão deve ter pelo menos um item.");
+        }
+
+        agendamento.concluir();
+        sessoes.add(sessao);
+    }
+
+    public void agendarRetorno(Retorno retorno)
+            throws RegistroNaoEncontradoException, ConflitoHorarioException,
+            DadosInvalidosException {
+        if (retorno == null || retorno.getSessao() == null) {
+            throw new DadosInvalidosException(
+                    "O retorno e a sessão são obrigatórios.");
+        }
+
+        if (retorno.getInicio().isBefore(LocalDateTime.now())) {
+            throw new DadosInvalidosException(
+                    "Não é possível agendar um retorno em uma data passada.");
+        }
+
+        if (retorno.getStatus() != StatusAgendamento.AGENDADO) {
+            throw new DadosInvalidosException(
+                    "O retorno deve estar com status agendado.");
+        }
+
+        Sessao sessao = buscarSessao(retorno.getSessao().getId());
+        Profissional profissional = sessao.getAgendamento().getProfissional();
+        profissional.getAgenda().adicionar(retorno);
+
+        retornos.add(retorno);
+    }
+
+    public void cancelarRetorno(String id)
+            throws RegistroNaoEncontradoException, OperacaoInvalidaException {
+        Retorno retorno = buscarRetorno(id);
+
+        if (retorno.getStatus() != StatusAgendamento.AGENDADO) {
+            throw new OperacaoInvalidaException(
+                    "Somente retornos agendados podem ser cancelados.");
+        }
+
+        retorno.cancelar();
+        retorno.getSessao().getAgendamento().getProfissional()
+                .getAgenda().remover(retorno);
+    }
+
+    public void novoOrcamento(Orcamento orcamento)
+            throws DadosInvalidosException {
+        if (orcamento == null) {
+            throw new DadosInvalidosException("O orçamento é obrigatório.");
+        }
+
+        if (orcamento.getItens().isEmpty()) {
+            throw new DadosInvalidosException(
+                    "O orçamento deve ter pelo menos um item.");
+        }
+
+        orcamentos.add(orcamento);
+    }
+
+    public void aprovarOrcamento(String id)
+            throws RegistroNaoEncontradoException, OperacaoInvalidaException {
+        Orcamento orcamento = buscarOrcamento(id);
+
+        if (orcamento.getStatus() != StatusOrcamento.PENDENTE) {
+            throw new OperacaoInvalidaException(
+                    "Somente orçamentos pendentes podem ser aprovados.");
+        }
+
+        orcamento.aprovar();
+    }
+
+    public void recusarOrcamento(String id)
+            throws RegistroNaoEncontradoException, OperacaoInvalidaException {
+        Orcamento orcamento = buscarOrcamento(id);
+
+        if (orcamento.getStatus() != StatusOrcamento.PENDENTE) {
+            throw new OperacaoInvalidaException(
+                    "Somente orçamentos pendentes podem ser recusados.");
+        }
+
+        orcamento.recusar();
+    }
+
+    public ArrayList<Cliente> getClientes() {
+        return new ArrayList<>(clientes);
+    }
+
+    public ArrayList<Profissional> getProfissionais() {
+        return new ArrayList<>(profissionais);
+    }
+
+    public ArrayList<Procedimento> getProcedimentos() {
+        return new ArrayList<>(procedimentos);
+    }
+
+    public ArrayList<Agendamento> getAgendamentos() {
+        return new ArrayList<>(agendamentos);
+    }
+
+    public ArrayList<Sessao> getSessoes() {
+        return new ArrayList<>(sessoes);
+    }
+
+    public ArrayList<Orcamento> getOrcamentos() {
+        return new ArrayList<>(orcamentos);
+    }
+
+    public ArrayList<Retorno> getRetornos() {
+        return new ArrayList<>(retornos);
+    }
+
+    private Cliente buscarClientePorId(String id) {
         for (Cliente cliente : clientes) {
-            if (cliente.getNome().equalsIgnoreCase(nome.trim())) {
-                cliente.exibirInformacoes();
-                return;
+            if (cliente.getId().equals(id)) {
+                return cliente;
             }
         }
 
-        System.out.println("Cliente não encontrado.");
+        return null;
     }
 
-    public void buscarProfissional(String nome) {
-        if (!textoPreenchido(nome)) {
-            System.out.println("Informe o nome do profissional para a busca.");
-            return;
-        }
-
+    private Profissional buscarProfissionalPorId(String id) {
         for (Profissional profissional : profissionais) {
-            if (profissional.getNome().equalsIgnoreCase(nome.trim())) {
-                profissional.exibirInformacoes();
-                return;
+            if (profissional.getId().equals(id)) {
+                return profissional;
             }
         }
 
-        System.out.println("Profissional não encontrado.");
+        return null;
     }
 
-    private boolean textoPreenchido(String texto) {
-        return texto != null && !texto.trim().isEmpty();
+    private Procedimento buscarProcedimentoPorId(String id) {
+        for (Procedimento procedimento : procedimentos) {
+            if (procedimento.getId().equals(id)) {
+                return procedimento;
+            }
+        }
+
+        return null;
     }
 
-    public void realizarAgendamento() {
-        System.out.println("\n===== REALIZAR AGENDAMENTO =====");
-        System.out.println("(Digite 0 a qualquer momento para voltar)");
-
-        if(clientes.isEmpty()){
-            System.out.println("Não há clientes cadastrados ainda!");
-            return;
-        }
-
-        if(profissionais.isEmpty()){
-            System.out.println("Não há profissionais cadastrados ainda!");
-            return;
-        }
-
-        DateTimeFormatter formatter = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
-        LocalDateTime inicio = null;
-
-        while (inicio == null) {
-            System.out.print("Data e hora (dd/MM/yyyy HH:mm): ");
-            String entrada = scanner.nextLine().trim();
-
-            if (entrada.equals("0")) {
-                System.out.println("Voltando ao menu de agendamentos...");
-                return;
-            }
-
-            try {
-                inicio = LocalDateTime.parse(entrada, formatter);
-            } catch (DateTimeParseException e) {
-                System.out.println("Formato inválido! Use dd/MM/yyyy HH:mm.");
+    private Agendamento buscarAgendamentoPorId(String id) {
+        for (Agendamento agendamento : agendamentos) {
+            if (agendamento.getId().equals(id)) {
+                return agendamento;
             }
         }
 
-        long minutos = 0;
+        return null;
+    }
 
-        while (minutos <= 0) {
-            System.out.print("Duração (em minutos): ");
-            String entrada = scanner.nextLine().trim();
-
-            if (entrada.equals("0")) {
-                System.out.println("Voltando ao menu de agendamentos...");
-                return;
-            }
-
-            try {
-                minutos = Long.parseLong(entrada);
-                if (minutos < 0) {
-                    System.out.println("A duração deve ser maior que zero.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Informe um número válido!");
+    private Sessao buscarSessaoPorId(String id) {
+        for (Sessao sessao : sessoes) {
+            if (sessao.getId().equals(id)) {
+                return sessao;
             }
         }
 
-        Duration duracao = Duration.ofMinutes(minutos);
+        return null;
+    }
 
-//        if (!agenda.verificarDisponibilidade(inicio, duracao)) {
-//            System.out.println("Horário indisponível! Já existe um agendamento nesse período.");
-//            return;
-//        }
-
-        double valorCombinado = -1;
-
-        while (valorCombinado < 0) {
-            System.out.print("Valor combinado (R$): ");
-            String entrada = scanner.nextLine().trim().replace(",", ".");
-
-            if (entrada.equals("0")) {
-                System.out.println("Voltando ao menu de agendamentos...");
-                return;
-            }
-
-            try {
-                valorCombinado = Double.parseDouble(entrada);
-                if (valorCombinado < 0) {
-                    System.out.println("O valor não pode ser negativo.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Informe um valor válido!");
+    private Orcamento buscarOrcamentoPorId(String id) {
+        for (Orcamento orcamento : orcamentos) {
+            if (orcamento.getId().equals(id)) {
+                return orcamento;
             }
         }
 
-        Agendamento novoAgendamento = new Agendamento(null, null, inicio, duracao, valorCombinado, StatusAgendamento.PENDENTE);
+        return null;
+    }
 
-        //agenda.adicionarAgendamento(novo);
+    private Retorno buscarRetornoPorId(String id) {
+        for (Retorno retorno : retornos) {
+            if (retorno.getId().equals(id)) {
+                return retorno;
+            }
+        }
+
+        return null;
+    }
+
+    private Cliente buscarClientePorCpf(String cpf) {
+        for (Cliente cliente : clientes) {
+            if (cliente.getCpf().equals(cpf)) {
+                return cliente;
+            }
+        }
+
+        return null;
+    }
+
+    private Profissional buscarProfissionalPorCpf(String cpf) {
+        for (Profissional profissional : profissionais) {
+            if (profissional.getCpf().equals(cpf)) {
+                return profissional;
+            }
+        }
+
+        return null;
+    }
+
+    private Procedimento buscarProcedimentoPorNome(String nome) {
+        for (Procedimento procedimento : procedimentos) {
+            if (procedimento.getNome().equals(nome)) {
+                return procedimento;
+            }
+        }
+
+        return null;
     }
 }

@@ -54,6 +54,61 @@ public class LeitorTerminal {
         }
     }
 
+    public Double lerDoubleComZeroPadrao(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim().replace(",", ".");
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            if (entrada.isEmpty()) {
+                return 0.0;
+            }
+
+            try {
+                double valor = Double.parseDouble(entrada);
+                return valor;
+            } catch (NumberFormatException e) {
+                System.out.println("Informe um valor numérico válido!");
+            }
+        }
+    }
+
+    public Boolean lerSimNao(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim().toLowerCase();
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            if (entrada.equals("s") || entrada.equalsIgnoreCase("sim")) {
+                return true;
+            }
+
+            if (entrada.equals("n") || entrada.equalsIgnoreCase("nao")
+                    || entrada.equals("não")) {
+                return false;
+            }
+
+            System.out.println("Responda com s ou n.");
+        }
+    }
+
+    public String lerTextoOpcional(String mensagem) {
+        System.out.print(mensagem);
+        String entrada = scanner.nextLine().trim();
+
+        if (entrada.equals("0")) {
+            return null;
+        }
+
+        return entrada;
+    }
+
     public LocalDate lerData(String mensagem) {
         while (true) {
             System.out.print(mensagem);

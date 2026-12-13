@@ -3,8 +3,7 @@ package tracoUrbanoLPOO;
 public enum StatusAgendamento {
     AGENDADO("Agendado"),
     CANCELADO("Cancelado"),
-    CONCLUIDO("Concluído"),
-    PENDENTE("Pendente");
+    CONCLUIDO("Concluído");
 
 
     private final String descricao;
