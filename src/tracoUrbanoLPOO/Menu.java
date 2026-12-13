@@ -12,6 +12,7 @@ public class Menu {
     private Scanner scanner;
     private LeitorTerminal leitor;
     private Estudio estudio;
+    private Relatorios relatorios;
     private DateTimeFormatter formatoData;
     private DateTimeFormatter formatoDataHora;
 
@@ -19,6 +20,7 @@ public class Menu {
         this.scanner = new Scanner(System.in);
         this.leitor = new LeitorTerminal(this.scanner);
         this.estudio = new Estudio();
+        this.relatorios = new Relatorios(this.estudio);
         this.formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
         this.formatoDataHora = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     }
@@ -62,10 +64,14 @@ public class Menu {
                     break;
 
                 case 6:
-                    menuRelatorios();
+                    menuListagens();
                     break;
 
                 case 7:
+                    menuRelatorios();
+                    break;
+
+                case 8:
                     menuDados();
                     break;
 
@@ -90,8 +96,9 @@ public class Menu {
         System.out.println("3. Sessões");
         System.out.println("4. Orçamentos");
         System.out.println("5. Retornos");
-        System.out.println("6. Relatórios");
-        System.out.println("7. Dados do Sistema");
+        System.out.println("6. Listagens");
+        System.out.println("7. Relatórios");
+        System.out.println("8. Dados do Sistema");
         System.out.println("0. Sair");
         System.out.println("========================================");
     }
@@ -104,9 +111,6 @@ public class Menu {
             System.out.println("1. Cadastrar cliente");
             System.out.println("2. Cadastrar profissional");
             System.out.println("3. Cadastrar procedimento");
-            System.out.println("4. Listar clientes");
-            System.out.println("5. Listar profissionais");
-            System.out.println("6. Listar procedimentos");
             System.out.println("0. Voltar");
 
             opcao = lerOpcao();
@@ -124,15 +128,37 @@ public class Menu {
                     cadastrarProcedimento();
                     break;
 
-                case 4:
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
+    }
+
+    private void menuListagens() {
+        int opcao;
+
+        do {
+            System.out.println("\n===== LISTAGENS =====");
+            System.out.println("1. Listar clientes");
+            System.out.println("2. Listar profissionais");
+            System.out.println("3. Listar procedimentos");
+            System.out.println("0. Voltar");
+
+            opcao = lerOpcao();
+
+            switch (opcao) {
+                case 1:
                     listarClientes();
                     break;
 
-                case 5:
+                case 2:
                     listarProfissionais();
                     break;
 
-                case 6:
+                case 3:
                     listarProcedimentos();
                     break;
 
@@ -621,30 +647,7 @@ public class Menu {
     }
 
     private void listarProximosAgendamentos() {
-        ArrayList<Agendamento> agendamentos = estudio.getAgendamentos();
-        ArrayList<Agendamento> proximos = new ArrayList<>();
-        LocalDateTime agora = LocalDateTime.now();
-
-        for (Agendamento agendamento : agendamentos) {
-            if (agendamento.getStatus() == StatusAgendamento.AGENDADO
-                    && !agendamento.getInicio().isBefore(agora)) {
-                proximos.add(agendamento);
-            }
-        }
-
-        for (int i = 1; i < proximos.size(); i++) {
-            Agendamento atual = proximos.get(i);
-            int j = i - 1;
-
-            while (j >= 0
-                    && proximos.get(j).getInicio()
-                            .isAfter(atual.getInicio())) {
-                proximos.set(j + 1, proximos.get(j));
-                j--;
-            }
-
-            proximos.set(j + 1, atual);
-        }
+        ArrayList<Agendamento> proximos = relatorios.proximosAgendamentos();
 
         if (proximos.isEmpty()) {
             System.out.println("Nenhum agendamento futuro.");
@@ -682,9 +685,11 @@ public class Menu {
                     break;
 
                 case 2:
+                    relatorioHistoricoCliente();
+                    break;
+
                 case 3:
-                    System.out.println("Consulta disponível na Onda 3 "
-                            + "(Relatórios).");
+                    relatorioSessoesProfissional();
                     break;
 
                 case 0:
@@ -1080,31 +1085,31 @@ public class Menu {
     }
 
     private void listarOrcamentosPendentes() {
-        ArrayList<Orcamento> orcamentos = estudio.getOrcamentos();
-        boolean encontrou = false;
-        int contador = 0;
+        exibirOrcamentos("Orçamentos pendentes",
+                "Nenhum orçamento pendente.",
+                relatorios.orcamentosPendentes());
+    }
 
-        System.out.println("\n--- Orçamentos pendentes ---");
+    private void exibirOrcamentos(String titulo, String mensagemVazia,
+            ArrayList<Orcamento> orcamentos) {
+        System.out.println("\n--- " + titulo + " ---");
+
+        if (orcamentos.isEmpty()) {
+            System.out.println(mensagemVazia);
+            return;
+        }
 
         for (int i = 0; i < orcamentos.size(); i++) {
             Orcamento orcamento = orcamentos.get(i);
 
-            if (orcamento.getStatus() == StatusOrcamento.PENDENTE) {
-                contador++;
-                System.out.println(contador + ". "
-                        + orcamento.getCliente().getNome()
-                        + " | Criado em: "
-                        + orcamento.getCriadoEm().format(formatoData)
-                        + " | Validade: "
-                        + orcamento.getValidade().format(formatoData)
-                        + " | Total: R$ "
-                        + String.format("%.2f", orcamento.getTotal()));
-                encontrou = true;
-            }
-        }
-
-        if (!encontrou) {
-            System.out.println("Nenhum orçamento pendente.");
+            System.out.println((i + 1) + ". "
+                    + orcamento.getCliente().getNome()
+                    + " | Criado em: "
+                    + orcamento.getCriadoEm().format(formatoData)
+                    + " | Validade: "
+                    + orcamento.getValidade().format(formatoData)
+                    + " | Total: R$ "
+                    + formatarValor(orcamento.getTotal()));
         }
     }
 
@@ -1154,33 +1159,26 @@ public class Menu {
     }
 
     private void listarRetornosPendentes() {
-        ArrayList<Retorno> retornos = estudio.getRetornos();
-        boolean encontrou = false;
-        int contador = 0;
-        LocalDateTime agora = LocalDateTime.now();
+        ArrayList<Retorno> retornos = relatorios.retornosPendentes();
 
         System.out.println("\n--- Retornos pendentes ---");
+
+        if (retornos.isEmpty()) {
+            System.out.println("Nenhum retorno pendente.");
+            return;
+        }
 
         for (int i = 0; i < retornos.size(); i++) {
             Retorno retorno = retornos.get(i);
 
-            if (retorno.getStatus() == StatusAgendamento.AGENDADO
-                    && !retorno.getInicio().isBefore(agora)) {
-                contador++;
-                System.out.println(contador + ". "
-                        + retorno.getInicio().format(formatoDataHora)
-                        + " | Cliente: "
-                        + retorno.getSessao().getAgendamento().getCliente()
-                                .getNome()
-                        + " | Profissional: "
-                        + retorno.getSessao().getAgendamento()
-                                .getProfissional().getNome());
-                encontrou = true;
-            }
-        }
-
-        if (!encontrou) {
-            System.out.println("Nenhum retorno pendente.");
+            System.out.println((i + 1) + ". "
+                    + retorno.getInicio().format(formatoDataHora)
+                    + " | Cliente: "
+                    + retorno.getSessao().getAgendamento().getCliente()
+                            .getNome()
+                    + " | Profissional: "
+                    + retorno.getSessao().getAgendamento()
+                            .getProfissional().getNome());
         }
     }
 
@@ -1215,20 +1213,42 @@ public class Menu {
             System.out.println("5. Faturamento por profissional");
             System.out.println("6. Procedimentos mais realizados");
             System.out.println("7. Retornos pendentes");
+            System.out.println("8. Orçamentos pendentes e vencidos");
             System.out.println("0. Voltar");
 
             opcao = lerOpcao();
 
             switch (opcao) {
                 case 1:
+                    relatorioHistoricoCliente();
+                    break;
+
                 case 2:
+                    relatorioAgendaProfissional();
+                    break;
+
                 case 3:
+                    listarProximosAgendamentos();
+                    break;
+
                 case 4:
+                    relatorioTempoProximaSessao();
+                    break;
+
                 case 5:
+                    relatorioFaturamento();
+                    break;
+
                 case 6:
+                    relatorioProcedimentos();
+                    break;
+
                 case 7:
-                    System.out.println(
-                            "Relatório disponível na Onda 3.");
+                    listarRetornosPendentes();
+                    break;
+
+                case 8:
+                    relatorioOrcamentos();
                     break;
 
                 case 0:
@@ -1238,6 +1258,280 @@ public class Menu {
                     System.out.println("Opção inválida!");
             }
         } while (opcao != 0);
+    }
+
+    private void relatorioHistoricoCliente() {
+        Cliente cliente = selecionarCliente();
+        if (cliente == null) {
+            return;
+        }
+
+        ArrayList<Sessao> sessoes
+                = relatorios.sessoesDoCliente(cliente.getId());
+
+        System.out.println("\n--- Histórico de " + cliente.getNome() + " ---");
+
+        if (sessoes.isEmpty()) {
+            System.out.println(
+                    "Nenhuma sessão registrada para este cliente.");
+            return;
+        }
+
+        double total = 0;
+
+        for (int i = 0; i < sessoes.size(); i++) {
+            Sessao sessao = sessoes.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + sessao.getRealizadoEm().format(formatoDataHora)
+                    + " | Profissional: "
+                    + sessao.getAgendamento().getProfissional().getNome());
+
+            for (ItemSessao item : sessao.getItens()) {
+                System.out.println("   - " + item.getQuantidade() + "x "
+                        + item.getProcedimento().getNome()
+                        + " | R$ " + formatarValor(item.getSubtotal()));
+            }
+
+            System.out.println("   Valor final: R$ "
+                    + formatarValor(sessao.getValorFinal()));
+
+            total += sessao.getValorFinal();
+        }
+
+        System.out.println("Total gasto: R$ " + formatarValor(total));
+    }
+
+    private void relatorioSessoesProfissional() {
+        Profissional profissional = selecionarProfissional();
+        if (profissional == null) {
+            return;
+        }
+
+        ArrayList<Sessao> sessoes
+                = relatorios.sessoesDoProfissional(profissional.getId());
+
+        System.out.println("\n--- Sessões de " + profissional.getNome()
+                + " ---");
+
+        if (sessoes.isEmpty()) {
+            System.out.println(
+                    "Nenhuma sessão registrada para este profissional.");
+            return;
+        }
+
+        double total = 0;
+        double totalComissao = 0;
+
+        for (int i = 0; i < sessoes.size(); i++) {
+            Sessao sessao = sessoes.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + sessao.getRealizadoEm().format(formatoDataHora)
+                    + " | Cliente: "
+                    + sessao.getAgendamento().getCliente().getNome());
+
+            for (ItemSessao item : sessao.getItens()) {
+                System.out.println("   - " + item.getQuantidade() + "x "
+                        + item.getProcedimento().getNome()
+                        + " | R$ " + formatarValor(item.getSubtotal()));
+            }
+
+            System.out.println("   Valor final: R$ "
+                    + formatarValor(sessao.getValorFinal())
+                    + " | Comissão: R$ "
+                    + formatarValor(sessao.getComissao()));
+
+            total += sessao.getValorFinal();
+            totalComissao += sessao.getComissao();
+        }
+
+        System.out.println("Total faturado: R$ " + formatarValor(total));
+        System.out.println("Total de comissão: R$ "
+                + formatarValor(totalComissao));
+    }
+
+    private void relatorioAgendaProfissional() {
+        Profissional profissional = selecionarProfissional();
+        if (profissional == null) {
+            return;
+        }
+
+        LocalDate data = leitor.lerData("Data (dd/MM/yyyy): ");
+        if (data == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        ArrayList<Agendavel> agenda
+                = relatorios.agendaDoProfissional(profissional.getId(), data);
+
+        System.out.println("\n--- Agenda de " + profissional.getNome()
+                + " em " + data.format(formatoData) + " ---");
+
+        if (agenda.isEmpty()) {
+            System.out.println("Nenhum atendimento nesta data.");
+            return;
+        }
+
+        for (int i = 0; i < agenda.size(); i++) {
+            Agendavel agendavel = agenda.get(i);
+
+            if (agendavel instanceof Agendamento) {
+                Agendamento agendamento = (Agendamento) agendavel;
+
+                System.out.println((i + 1) + ". "
+                        + agendamento.getInicio().format(formatoDataHora)
+                        + " | Agendamento | Cliente: "
+                        + agendamento.getCliente().getNome()
+                        + " | Status: "
+                        + agendamento.getStatus().getDescricao()
+                        + " | Valor: R$ "
+                        + formatarValor(agendamento.getValorCombinado()));
+            } else {
+                Retorno retorno = (Retorno) agendavel;
+
+                System.out.println((i + 1) + ". "
+                        + retorno.getInicio().format(formatoDataHora)
+                        + " | Retorno | Cliente: "
+                        + retorno.getSessao().getAgendamento().getCliente()
+                                .getNome()
+                        + " | Status: "
+                        + retorno.getStatus().getDescricao());
+            }
+        }
+    }
+
+    private void relatorioTempoProximaSessao() {
+        Agendamento proximo = relatorios.proximoAgendamento();
+
+        if (proximo == null) {
+            System.out.println("Nenhum atendimento futuro agendado.");
+            return;
+        }
+
+        Duration restante = Duration.between(LocalDateTime.now(),
+                proximo.getInicio());
+
+        System.out.println("\n--- Próxima sessão ---");
+        System.out.println(proximo.getInicio().format(formatoDataHora)
+                + " | Cliente: " + proximo.getCliente().getNome()
+                + " | Profissional: "
+                + proximo.getProfissional().getNome());
+        System.out.println("Tempo restante: " + formatarDuracao(restante));
+    }
+
+    private void relatorioFaturamento() {
+        ArrayList<Profissional> profissionais = estudio.getProfissionais();
+
+        if (profissionais.isEmpty()) {
+            System.out.println("Nenhum profissional cadastrado.");
+            return;
+        }
+
+        System.out.println("\n--- Faturamento por profissional ---");
+
+        double totalGeral = 0;
+        double comissaoGeral = 0;
+
+        for (int i = 0; i < profissionais.size(); i++) {
+            Profissional profissional = profissionais.get(i);
+            String id = profissional.getId();
+
+            int quantidade
+                    = relatorios.quantidadeDeSessoesDoProfissional(id);
+            double faturado = relatorios.faturamentoDoProfissional(id);
+            double comissao = relatorios.comissaoDoProfissional(id);
+
+            System.out.println((i + 1) + ". " + profissional.getNome()
+                    + " (" + String.format("%.2f",
+                            profissional.getPercentualComissao()) + "%)"
+                    + " | Sessões: " + quantidade
+                    + " | Faturado: R$ " + formatarValor(faturado)
+                    + " | Comissão: R$ " + formatarValor(comissao)
+                    + " | Líquido: R$ "
+                    + formatarValor(faturado - comissao));
+
+            totalGeral += faturado;
+            comissaoGeral += comissao;
+        }
+
+        System.out.println("Total do estúdio: R$ " + formatarValor(totalGeral));
+        System.out.println("Equipe recebe: R$ "
+                + formatarValor(comissaoGeral));
+        System.out.println("Líquido do estúdio: R$ "
+                + formatarValor(totalGeral - comissaoGeral));
+    }
+
+    private void relatorioProcedimentos() {
+        ArrayList<ResumoProcedimento> resumos
+                = relatorios.procedimentosMaisRealizados();
+
+        if (resumos.isEmpty()) {
+            System.out.println("Nenhum procedimento realizado.");
+            return;
+        }
+
+        System.out.println("\n--- Procedimentos mais realizados ---");
+
+        for (int i = 0; i < resumos.size(); i++) {
+            ResumoProcedimento resumo = resumos.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + resumo.getProcedimento().getNome()
+                    + " | Tipo: " + resumo.getProcedimento().getTipo()
+                    + " | Quantidade: " + resumo.getQuantidade()
+                    + " | Total: R$ "
+                    + formatarValor(resumo.getValorTotal()));
+        }
+    }
+
+    private void relatorioOrcamentos() {
+        listarOrcamentosPendentes();
+
+        exibirOrcamentos("Orçamentos vencidos",
+                "Nenhum orçamento vencido.",
+                relatorios.orcamentosVencidos());
+    }
+
+    private String formatarValor(double valor) {
+        return String.format("%.2f", valor);
+    }
+
+    private String formatarDuracao(Duration duracao) {
+        long dias = duracao.toDays();
+        long horas = duracao.toHoursPart();
+        long minutos = duracao.toMinutesPart();
+
+        ArrayList<String> partes = new ArrayList<>();
+
+        if (dias > 0) {
+            partes.add(dias + (dias == 1 ? " dia" : " dias"));
+        }
+
+        if (horas > 0) {
+            partes.add(horas + (horas == 1 ? " hora" : " horas"));
+        }
+
+        if (minutos > 0 || partes.isEmpty()) {
+            partes.add(minutos + (minutos == 1 ? " minuto" : " minutos"));
+        }
+
+        String texto = "";
+
+        for (int i = 0; i < partes.size(); i++) {
+            if (i > 0) {
+                if (i == partes.size() - 1) {
+                    texto += " e ";
+                } else {
+                    texto += ", ";
+                }
+            }
+
+            texto += partes.get(i);
+        }
+
+        return texto;
     }
 
     private void menuDados() {
