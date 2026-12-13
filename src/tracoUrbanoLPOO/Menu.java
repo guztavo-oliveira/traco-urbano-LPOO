@@ -155,19 +155,21 @@ public class Menu {
             return;
         }
 
-        String cpf = leitor.lerTexto("CPF: ");
+        String cpf = leitor.lerCpf(
+                "CPF (somente números, sem pontos ou traços): ");
         if (cpf == null) {
             mensagemCancelada();
             return;
         }
 
-        String email = leitor.lerTexto("E-mail: ");
+        String email = leitor.lerEmail("E-mail: ");
         if (email == null) {
             mensagemCancelada();
             return;
         }
 
-        String telefone = leitor.lerTexto("Telefone: ");
+        String telefone = leitor.lerTelefone(
+                "Telefone com DDD (51999999999): ");
         if (telefone == null) {
             mensagemCancelada();
             return;
@@ -203,19 +205,21 @@ public class Menu {
             return;
         }
 
-        String cpf = leitor.lerTexto("CPF: ");
+        String cpf = leitor.lerCpf(
+                "CPF (somente números, sem pontos ou traços): ");
         if (cpf == null) {
             mensagemCancelada();
             return;
         }
 
-        String telefone = leitor.lerTexto("Telefone: ");
+        String telefone = leitor.lerTelefone(
+                "Telefone com DDD (51999999999): ");
         if (telefone == null) {
             mensagemCancelada();
             return;
         }
 
-        String email = leitor.lerTexto("E-mail: ");
+        String email = leitor.lerEmail("E-mail: ");
         if (email == null) {
             mensagemCancelada();
             return;

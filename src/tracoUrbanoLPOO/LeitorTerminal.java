@@ -109,6 +109,59 @@ public class LeitorTerminal {
         return entrada;
     }
 
+    public String lerCpf(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            if (Pessoa.cpfValido(entrada)) {
+                return entrada;
+            }
+
+            System.out.println("CPF inválido. Informe exatamente 11 números, "
+                    + "sem pontos ou traços.");
+        }
+    }
+
+    public String lerEmail(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            if (Pessoa.emailValido(entrada)) {
+                return entrada;
+            }
+
+            System.out.println("E-mail inválido. Informe um endereço com '@' "
+                    + "e sem espaços.");
+        }
+    }
+
+    public String lerTelefone(String mensagem) {
+        while (true) {
+            System.out.print(mensagem);
+            String entrada = scanner.nextLine().trim();
+
+            if (entrada.equals("0")) {
+                return null;
+            }
+
+            if (Pessoa.telefoneValido(entrada)) {
+                return entrada;
+            }
+
+            System.out.println("Telefone inválido.");
+        }
+    }
+
     public LocalDate lerData(String mensagem) {
         while (true) {
             System.out.print(mensagem);
