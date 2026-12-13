@@ -11,6 +11,7 @@ public class Estudio {
     private ArrayList<Sessao> sessoes;
     private ArrayList<Orcamento> orcamentos;
     private ArrayList<Retorno> retornos;
+    private EstudioArquivo arquivoDados;
 
     public Estudio() {
         clientes = new ArrayList<>();
@@ -20,6 +21,8 @@ public class Estudio {
         sessoes = new ArrayList<>();
         orcamentos = new ArrayList<>();
         retornos = new ArrayList<>();
+        arquivoDados = new EstudioArquivo();
+        arquivoDados.carregarDados(clientes, profissionais, procedimentos, agendamentos);
     }
 
     public void cadastrarCliente(Cliente cliente) throws DadosInvalidosException {
@@ -33,6 +36,7 @@ public class Estudio {
         }
 
         clientes.add(cliente);
+        arquivoDados.salvarCliente(cliente);
     }
 
     public void cadastrarProfissional(Profissional profissional)
@@ -47,6 +51,7 @@ public class Estudio {
         }
 
         profissionais.add(profissional);
+        arquivoDados.salvarProfissional(profissional);
     }
 
     public void cadastrarProcedimento(Procedimento procedimento)
@@ -61,6 +66,7 @@ public class Estudio {
         }
 
         procedimentos.add(procedimento);
+        arquivoDados.salvarProcedimento(procedimento);
     }
 
     public Cliente buscarCliente(String id)

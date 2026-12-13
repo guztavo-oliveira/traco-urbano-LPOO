@@ -153,8 +153,8 @@ public class EstudioArquivo {
                         partes[0], partes[1], partes[2], partes[3], partes[4],
                         LocalDate.parse(partes[5]));
                 clientes.add(cliente);
-            } catch (DateTimeParseException e) {
-                System.out.println("Data inválida em clientes.csv: " + linha);
+            } catch (DateTimeParseException | IllegalArgumentException e) {
+                System.out.println("Dados inválidos em clientes.csv: " + linha);
             }
         }
     }
