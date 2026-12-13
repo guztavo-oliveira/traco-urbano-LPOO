@@ -4,7 +4,7 @@ import java.time.Duration;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
+import java.util.ArrayList;
 import java.util.Scanner;
 
 public class Menu {
@@ -12,18 +12,24 @@ public class Menu {
     private Scanner scanner;
     private LeitorTerminal leitor;
     private Estudio estudio;
+    private DateTimeFormatter formatoData;
+    private DateTimeFormatter formatoDataHora;
 
     public Menu() {
         this.scanner = new Scanner(System.in);
         this.leitor = new LeitorTerminal(this.scanner);
         this.estudio = new Estudio();
+        this.formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
+        this.formatoDataHora = DateTimeFormatter.ofPattern("dd/MM/yyyy HH:mm");
     }
-    
+
     private int lerOpcao() {
         Integer opcao = leitor.lerInteiro("Escolha uma opção: ");
+
         if (opcao == null) {
             return 0;
         }
+
         return opcao;
     }
 
@@ -33,6 +39,7 @@ public class Menu {
         do {
             exibirMenu();
             opcao = lerOpcao();
+
             switch (opcao) {
                 case 1:
                     menuCadastros();
@@ -63,8 +70,6 @@ public class Menu {
                     break;
 
                 case 0:
-                    System.out.println("Salvando dados...");
-                    // estudio.salvarDados();
                     System.out.println("Sistema encerrado. Até logo!");
                     break;
 
@@ -92,572 +97,1425 @@ public class Menu {
     }
 
     private void menuCadastros() {
-        System.out.println("\n===== CADASTROS =====");
-        System.out.println("1. Cadastrar cliente");
-        System.out.println("2. Cadastrar profissional");
-        System.out.println("3. Cadastrar procedimento");
-        System.out.println("4. Listar clientes");
-        System.out.println("5. Listar profissionais");
-        System.out.println("6. Listar procedimentos");
-        System.out.println("0. Voltar");
+        int opcao;
 
-        int opcao = lerOpcao();
+        do {
+            System.out.println("\n===== CADASTROS =====");
+            System.out.println("1. Cadastrar cliente");
+            System.out.println("2. Cadastrar profissional");
+            System.out.println("3. Cadastrar procedimento");
+            System.out.println("4. Listar clientes");
+            System.out.println("5. Listar profissionais");
+            System.out.println("6. Listar procedimentos");
+            System.out.println("0. Voltar");
 
-        switch (opcao) {
-            case 1:
-                try {
+            opcao = lerOpcao();
+
+            switch (opcao) {
+                case 1:
                     cadastrarCliente();
-                } catch (Exception e) {
-                    System.out.println("Erro ao cadastrar cliente: " + e.getMessage());
-                }
-                break;
-            case 2:
-                try {
-                cadastrarProfissional();
-                } catch (Exception e) {
-                    System.out.println("Erro ao cadastrar profissional: " + e.getMessage());
-                }
-                break;
-            case 3:
-                try {
+                    break;
+
+                case 2:
+                    cadastrarProfissional();
+                    break;
+
+                case 3:
                     cadastrarProcedimento();
-                } catch (Exception e) {
-                    System.out.println("Erro ao cadastrar procedimento: " + e.getMessage());
-                }
-                break;
-            case 4:
-                try {
-                    // estudio.listarClientes();
-                } catch (Exception e) {
-                    System.out.println("Erro ao listar clientes: " + e.getMessage());
-                }
-                break;
-            case 5:
-                try {
-                    // estudio.listarProfissionais();
-                } catch (Exception e) {
-                    System.out.println("Erro ao listar profissionais: " + e.getMessage());
-                }
-                break;
-            case 6:
-                try {
-                    // estudio.listarProcedimentos();
-                } catch (Exception e) {
-                    System.out.println("Erro ao listar procedimentos: " + e.getMessage());
-                }
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida!");
-        }
+                    break;
+
+                case 4:
+                    listarClientes();
+                    break;
+
+                case 5:
+                    listarProfissionais();
+                    break;
+
+                case 6:
+                    listarProcedimentos();
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
     }
 
     private void cadastrarCliente() {
-        System.out.println("Cadastro de cliente (digite 0 para cancelar).");
+        System.out.println("\n--- Novo cliente ---");
+        System.out.println("(Digite 0 a qualquer momento para cancelar)");
 
-        String nome = lerCampoObrigatorio("Nome: ");
+        String nome = leitor.lerTexto("Nome: ");
         if (nome == null) {
+            mensagemCancelada();
             return;
         }
 
-        String cpf = lerCampoObrigatorio("CPF: ");
+        String cpf = leitor.lerTexto("CPF: ");
         if (cpf == null) {
+            mensagemCancelada();
             return;
         }
 
-        String telefone = lerCampoObrigatorio("Telefone: ");
-        if (telefone == null) {
-            return;
-        }
-
-        String email = lerCampoObrigatorio("Email: ");
+        String email = leitor.lerTexto("E-mail: ");
         if (email == null) {
+            mensagemCancelada();
             return;
         }
 
-        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate dataNascimento = null;
-
-        while (dataNascimento == null) {
-            System.out.print("Data de nascimento (dd/MM/aaaa): ");
-            if (!scanner.hasNextLine()) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            String textoData = scanner.nextLine().trim();
-            if (textoData.equals("0")) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            try {
-                dataNascimento = LocalDate.parse(textoData, formatoData);
-            } catch (DateTimeParseException e) {
-                System.out.println("Data inválida. Use o formato dd/MM/aaaa.");
-            }
+        String telefone = leitor.lerTexto("Telefone: ");
+        if (telefone == null) {
+            mensagemCancelada();
+            return;
         }
 
-        Cliente cliente = new Cliente(nome, cpf, email, telefone, dataNascimento);
-        estudio.cadastrarCliente(cliente);
+        LocalDate dataNascimento = leitor.lerData(
+                "Data de nascimento (dd/MM/yyyy): ");
+        if (dataNascimento == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        try {
+            Cliente cliente = new Cliente(nome, cpf, email, telefone,
+                    dataNascimento);
+            estudio.cadastrarCliente(cliente);
+
+            System.out.println("Cliente cadastrado com sucesso!");
+        } catch (DadosInvalidosException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dados inválidos: " + e.getMessage());
+        }
     }
 
     private void cadastrarProfissional() {
-        System.out.println("Cadastro de profissional (digite 0 para cancelar).");
+        System.out.println("\n--- Novo profissional ---");
+        System.out.println("(Digite 0 a qualquer momento para cancelar)");
 
-        String nome = lerCampoObrigatorio("Nome: ");
+        String nome = leitor.lerTexto("Nome: ");
         if (nome == null) {
+            mensagemCancelada();
             return;
         }
 
-        String cpf = lerCampoObrigatorio("CPF: ");
+        String cpf = leitor.lerTexto("CPF: ");
         if (cpf == null) {
+            mensagemCancelada();
             return;
         }
 
-        String telefone = lerCampoObrigatorio("Telefone: ");
+        String telefone = leitor.lerTexto("Telefone: ");
         if (telefone == null) {
+            mensagemCancelada();
             return;
         }
 
-        String email = lerCampoObrigatorio("Email: ");
+        String email = leitor.lerTexto("E-mail: ");
         if (email == null) {
+            mensagemCancelada();
             return;
         }
 
-        String especialidade = lerCampoObrigatorio("Especialidade: ");
+        String especialidade = leitor.lerTexto("Especialidade: ");
         if (especialidade == null) {
+            mensagemCancelada();
             return;
         }
 
-        double percentualComissao = -1;
-        while (percentualComissao < 0) {
-            System.out.print("Percentual de comissão (em %): ");
-            if (!scanner.hasNextLine()) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            String textoComissao = scanner.nextLine().trim();
-            if (textoComissao.equals("0")) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            try {
-                percentualComissao = Double.parseDouble(textoComissao);
-                if (percentualComissao < 0) {
-                    System.out.println("O percentual de comissão não pode ser negativo.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Valor inválido. Digite um número válido para o percentual de comissão.");
-            }
+        Double percentualComissao = leitor.lerDoubleComZeroPadrao(
+                "Percentual de comissão (0 a 100; Enter para 0): ");
+        if (percentualComissao == null) {
+            mensagemCancelada();
+            return;
         }
 
-        DateTimeFormatter formatoData = DateTimeFormatter.ofPattern("dd/MM/yyyy");
-        LocalDate dataNascimento = null;
-
-        while (dataNascimento == null) {
-            System.out.print("Data de nascimento (dd/MM/aaaa): ");
-            if (!scanner.hasNextLine()) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            String textoData = scanner.nextLine().trim();
-            if (textoData.equals("0")) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            try {
-                dataNascimento = LocalDate.parse(textoData, formatoData);
-            } catch (DateTimeParseException e) {
-                System.out.println("Data inválida. Use o formato dd/MM/aaaa.");
-            }
+        if (percentualComissao < 0 || percentualComissao > 100) {
+            System.out.println("O percentual deve estar entre 0 e 100.");
+            return;
         }
 
-        Profissional profissional = new Profissional(nome, cpf, telefone, email, especialidade, percentualComissao);
-        estudio.cadastrarProfissional(profissional);
+        try {
+            Profissional profissional = new Profissional(nome, cpf, telefone,
+                    email, especialidade, percentualComissao);
+            estudio.cadastrarProfissional(profissional);
+
+            System.out.println("Profissional cadastrado com sucesso!");
+        } catch (DadosInvalidosException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dados inválidos: " + e.getMessage());
+        }
     }
 
     private void cadastrarProcedimento() {
-        System.out.println("Cadastro de procedimento (digite 0 para cancelar).");
-
-        System.out.println("Escolha o tipo de procedimento:");
+        System.out.println("\n--- Novo procedimento ---");
         System.out.println("1. Tatuagem");
         System.out.println("2. Piercing");
         System.out.println("3. Retoque");
-        System.out.print("Opção: ");
-        int opcao = -1;
-        while (opcao < 1 || opcao > 3) {
-            if (!scanner.hasNextLine()) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-            try {
-                opcao = Integer.parseInt(scanner.nextLine().trim());
-                if (opcao < 1 || opcao > 3) {
-                    System.out.println("Opção inválida. Escolha 1, 2 ou 3.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Opção inválida. Digite um número válido.");
-            }
-        }
+        System.out.println("0. Cancelar");
 
-        String nome = lerCampoObrigatorio("Nome do procedimento: ");
-        if (nome == null) {
+        int tipo = lerOpcao();
+
+        if (tipo == 0) {
+            mensagemCancelada();
             return;
         }
 
-        double preco = -1;
-        while (preco < 0) {
-            System.out.print("Valor do procedimento: ");
-            if (!scanner.hasNextLine()) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            String textoPreco = scanner.nextLine().trim();
-            if (textoPreco.equals("0")) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            try {
-                preco = Double.parseDouble(textoPreco);
-                if (preco < 0) {
-                    System.out.println("O valor não pode ser negativo.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Valor inválido. Digite um número válido para o valor.");
-            }
+        if (tipo < 1 || tipo > 3) {
+            System.out.println("Tipo de procedimento inválido.");
+            return;
         }
 
-        int duracaoEstimada = 0;
-        while (duracaoEstimada <= 0) {
-            System.out.print("Duração estimada (em minutos): ");
-            if (!scanner.hasNextLine()) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            String textoDuracao = scanner.nextLine().trim();
-            if (textoDuracao.equals("0")) {
-                System.out.println("Cadastro cancelado.");
-                return;
-            }
-
-            try {
-                duracaoEstimada = Integer.parseInt(textoDuracao);
-                if (duracaoEstimada <= 0) {
-                    System.out.println("A duração deve ser maior que zero.");
-                }
-            } catch (NumberFormatException e) {
-                System.out.println("Valor inválido. Digite um número válido para a duração.");
-            }
+        String nome = leitor.lerTexto("Nome: ");
+        if (nome == null) {
+            mensagemCancelada();
+            return;
         }
 
-        if (opcao == 1) {
-            System.out.println("Este procedimento é uma tatuagem. Informe o tamanho em centímetros:");
-            double tamanho = -1;
-            while (tamanho < 0) {
-                System.out.print("Tamanho (em cm): ");
-                if (!scanner.hasNextLine()) {
-                    System.out.println("Cadastro cancelado.");
+        Double valorBase = leitor.lerDoubleComZeroPadrao(
+                "Valor base (R$; Enter para 0): ");
+        if (valorBase == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (valorBase < 0) {
+            System.out.println("O valor base não pode ser negativo.");
+            return;
+        }
+
+        Integer minutos = leitor.lerInteiro("Duração estimada (minutos): ");
+        if (minutos == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (minutos <= 0) {
+            System.out.println("A duração deve ser maior que zero.");
+            return;
+        }
+
+        Duration duracao = Duration.ofMinutes(minutos);
+        Procedimento procedimento = null;
+
+        try {
+            if (tipo == 1) {
+                Double tamanhoCm = leitor.lerDoubleComZeroPadrao(
+                        "Tamanho (cm; Enter para 0): ");
+                if (tamanhoCm == null) {
+                    mensagemCancelada();
                     return;
                 }
 
-                String textoTamanho = scanner.nextLine().trim();
-                if (textoTamanho.equals("0")) {
-                    System.out.println("Cadastro cancelado.");
+                if (tamanhoCm < 0) {
+                    System.out.println("O tamanho não pode ser negativo.");
                     return;
                 }
 
-                try {
-                    tamanho = Double.parseDouble(textoTamanho);
-                    if (tamanho < 0) {
-                        System.out.println("O tamanho não pode ser negativo.");
-                    }
-                } catch (NumberFormatException e) {
-                    System.out.println("Valor inválido. Digite um número válido para o tamanho.");
+                Boolean colorida = leitor.lerSimNao(
+                        "Tatuagem colorida? (s/n): ");
+                if (colorida == null) {
+                    mensagemCancelada();
+                    return;
                 }
+
+                procedimento = new Tatuagem(nome, valorBase, duracao,
+                        tamanhoCm, colorida);
+            } else if (tipo == 2) {
+                Double valorJoia = leitor.lerDoubleComZeroPadrao(
+                        "Valor da joia (R$; Enter para 0): ");
+                if (valorJoia == null) {
+                    mensagemCancelada();
+                    return;
+                }
+
+                if (valorJoia < 0) {
+                    System.out.println("O valor da joia não pode ser negativo.");
+                    return;
+                }
+
+                procedimento = new Piercing(nome, valorBase, duracao,
+                        valorJoia);
+            } else {
+                String descricao = leitor.lerTexto("Descrição do retoque: ");
+                if (descricao == null) {
+                    mensagemCancelada();
+                    return;
+                }
+
+                procedimento = new Retoque(nome, valorBase, duracao,
+                        descricao);
             }
 
-            System.out.println("Este procedimento é uma tatuagem. Deseja que seja colorida? (s/n)");
-            boolean colorida = false;
-            while (true) {
-                if (!scanner.hasNextLine()) {
-                    System.out.println("Cadastro cancelado.");
-                    return;
-                }
+            estudio.cadastrarProcedimento(procedimento);
 
-                String resposta = scanner.nextLine().trim().toLowerCase();
-                if (resposta.equals("0")) {
-                    System.out.println("Cadastro cancelado.");
-                    return;
-                }
-
-                if (resposta.equalsIgnoreCase("s")) {
-                    colorida = true;
-                    break;
-                } else if (resposta.equalsIgnoreCase("n")) {
-                    colorida = false;
-                    break;
-                } else {
-                    System.out.println("Opção inválida. Digite 's' para sim ou 'n' para não.");
-                }
-            }
-
-            Duration duracao = Duration.ofMinutes(duracaoEstimada);
-            Tatuagem tatuagem = new Tatuagem(nome, preco, duracao, tamanho, colorida);
-            estudio.cadastrarProcedimento(tatuagem);
-        } else if (opcao == 2) {
-            System.out.println("Este procedimento é um piercing. Informe o valor da joia:");
-            double valorJoia = -1;
-            while (valorJoia < 0) {
-                System.out.print("Valor da joia: ");
-                if (!scanner.hasNextLine()) {
-                    System.out.println("Cadastro cancelado.");
-                    return;
-                }
-
-                String textoValorJoia = scanner.nextLine().trim();
-                if (textoValorJoia.equals("0")) {
-                    System.out.println("Cadastro cancelado.");
-                    return;
-                }
-
-                try {
-                    valorJoia = Double.parseDouble(textoValorJoia);
-                    if (valorJoia < 0) {
-                        System.out.println("O valor da joia não pode ser negativo.");
-                    }
-                } catch (NumberFormatException e) {
-                    System.out.println("Valor inválido. Digite um número válido para o valor da joia.");
-                }
-            }
-
-            Duration duracao = Duration.ofMinutes(duracaoEstimada);
-            Piercing piercing = new Piercing(nome, preco, duracao, valorJoia);
-            estudio.cadastrarProcedimento(piercing);
-        } else if (opcao == 3) {
-            System.out.println("Este procedimento é um retoque. Informe o valor do retoque:");
-            double valorRetoque = -1;
-            while (valorRetoque < 0) {
-                System.out.print("Valor do retoque: ");
-                if (!scanner.hasNextLine()) {
-                    System.out.println("Cadastro cancelado.");
-                    return;
-                }
-
-                String textoValorRetoque = scanner.nextLine().trim();
-                if (textoValorRetoque.equals("0")) {
-                    System.out.println("Cadastro cancelado.");
-                    return;
-                }
-
-                try {
-                    valorRetoque = Double.parseDouble(textoValorRetoque);
-                    if (valorRetoque < 0) {
-                        System.out.println("O valor do retoque não pode ser negativo.");
-                    }
-                } catch (NumberFormatException e) {
-                    System.out.println("Valor inválido. Digite um número válido para o valor do retoque.");
-                }
-            }
-
-            String descricao = lerCampoObrigatorio("Descrição do retoque: ");
-            if (descricao == null) {
-                return;
-            }
-
-            Duration duracao = Duration.ofMinutes(duracaoEstimada);
-            Retoque retoque = new Retoque(nome, valorRetoque, duracao, descricao);
-            estudio.cadastrarProcedimento(retoque);
+            System.out.println("Procedimento cadastrado com sucesso!");
+        } catch (DadosInvalidosException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dados inválidos: " + e.getMessage());
         }
     }
 
-    private String lerCampoObrigatorio(String mensagem) {
-        while (true) {
-            System.out.print(mensagem);
-            if (!scanner.hasNextLine()) {
-                System.out.println("Cadastro cancelado.");
-                return null;
-            }
+    private void listarClientes() {
+        ArrayList<Cliente> clientes = estudio.getClientes();
 
-            String valor = scanner.nextLine().trim();
-            if (valor.equals("0")) {
-                System.out.println("Cadastro cancelado.");
-                return null;
-            }
+        if (clientes.isEmpty()) {
+            System.out.println("Nenhum cliente cadastrado.");
+            return;
+        }
 
-            if (!valor.isEmpty()) {
-                return valor;
-            }
+        System.out.println("\n--- Clientes cadastrados ---");
 
-            System.out.println("Este campo é obrigatório.");
+        for (int i = 0; i < clientes.size(); i++) {
+            Cliente cliente = clientes.get(i);
+
+            System.out.println((i + 1) + ". " + cliente.getNome()
+                    + " | CPF: " + cliente.getCpf()
+                    + " | Telefone: " + cliente.getTelefone()
+                    + " | E-mail: " + cliente.getEmail()
+                    + " | Nascimento: "
+                    + cliente.getDataNascimento().format(formatoData));
+        }
+    }
+
+    private void listarProfissionais() {
+        ArrayList<Profissional> profissionais = estudio.getProfissionais();
+
+        if (profissionais.isEmpty()) {
+            System.out.println("Nenhum profissional cadastrado.");
+            return;
+        }
+
+        System.out.println("\n--- Profissionais cadastrados ---");
+
+        for (int i = 0; i < profissionais.size(); i++) {
+            Profissional profissional = profissionais.get(i);
+
+            System.out.println((i + 1) + ". " + profissional.getNome()
+                    + " | Especialidade: " + profissional.getEspecialidade()
+                    + " | Comissão: " + profissional.getPercentualComissao()
+                    + "%");
+        }
+    }
+
+    private void listarProcedimentos() {
+        ArrayList<Procedimento> procedimentos = estudio.getProcedimentos();
+
+        if (procedimentos.isEmpty()) {
+            System.out.println("Nenhum procedimento cadastrado.");
+            return;
+        }
+
+        System.out.println("\n--- Procedimentos cadastrados ---");
+
+        for (int i = 0; i < procedimentos.size(); i++) {
+            Procedimento procedimento = procedimentos.get(i);
+
+            System.out.println((i + 1) + ". " + procedimento.getNome()
+                    + " | Tipo: " + procedimento.getTipo()
+                    + " | Valor: R$ "
+                    + String.format("%.2f", procedimento.calcularValor())
+                    + " | Duração: "
+                    + procedimento.getDuracaoEstimada().toMinutes() + " min");
         }
     }
 
     private void menuAgendamentos() {
-        System.out.println("\n===== AGENDAMENTOS =====");
-        System.out.println("1. Realizar agendamento");
-        System.out.println("2. Cancelar agendamento");
-        System.out.println("3. Listar agendamentos");
-        System.out.println("4. Consultar disponibilidade");
-        System.out.println("5. Consultar próximos agendamentos");
-        System.out.println("0. Voltar");
+        int opcao;
 
-        int opcao = lerOpcao();
+        do {
+            System.out.println("\n===== AGENDAMENTOS =====");
+            System.out.println("1. Realizar agendamento");
+            System.out.println("2. Cancelar agendamento");
+            System.out.println("3. Listar agendamentos");
+            System.out.println("4. Consultar disponibilidade");
+            System.out.println("5. Consultar próximos agendamentos");
+            System.out.println("0. Voltar");
 
-        switch (opcao) {
-            case 1:
-                estudio.realizarAgendamento();
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            case 4:
-                break;
-            case 5:
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida!");
+            opcao = lerOpcao();
+
+            switch (opcao) {
+                case 1:
+                    realizarAgendamento();
+                    break;
+
+                case 2:
+                    cancelarAgendamento();
+                    break;
+
+                case 3:
+                    listarAgendamentos();
+                    break;
+
+                case 4:
+                    consultarDisponibilidade();
+                    break;
+
+                case 5:
+                    listarProximosAgendamentos();
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
+    }
+
+    private void realizarAgendamento() {
+        System.out.println("\n--- Realizar agendamento ---");
+
+        Cliente cliente = selecionarCliente();
+        if (cliente == null) {
+            return;
+        }
+
+        Profissional profissional = selecionarProfissional();
+        if (profissional == null) {
+            return;
+        }
+
+        LocalDateTime inicio = leitor.lerDataHora(
+                "Data e hora (dd/MM/yyyy HH:mm): ");
+        if (inicio == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        Integer minutos = leitor.lerInteiro("Duração (minutos): ");
+        if (minutos == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (minutos <= 0) {
+            System.out.println("A duração deve ser maior que zero.");
+            return;
+        }
+
+        Double valorCombinado = leitor.lerDoubleComZeroPadrao(
+                "Valor combinado (R$; Enter para 0): ");
+        if (valorCombinado == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (valorCombinado < 0) {
+            System.out.println("O valor não pode ser negativo.");
+            return;
+        }
+
+        try {
+            Agendamento agendamento = new Agendamento(cliente, profissional,
+                    inicio, Duration.ofMinutes(minutos), valorCombinado,
+                    StatusAgendamento.AGENDADO);
+            estudio.agendar(agendamento);
+
+            System.out.println("Agendamento realizado com sucesso!");
+        } catch (DadosInvalidosException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (ConflitoHorarioException e) {
+            System.out.println("Conflito de horário: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dados inválidos: " + e.getMessage());
+        }
+    }
+
+    private void cancelarAgendamento() {
+        System.out.println("\n--- Cancelar agendamento ---");
+
+        Agendamento agendamento = selecionarAgendamento();
+        if (agendamento == null) {
+            return;
+        }
+
+        try {
+            estudio.cancelarAgendamento(agendamento.getId());
+
+            System.out.println("Agendamento cancelado com sucesso!");
+        } catch (RegistroNaoEncontradoException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (OperacaoInvalidaException e) {
+            System.out.println("Operação inválida: " + e.getMessage());
+        }
+    }
+
+    private void listarAgendamentos() {
+        ArrayList<Agendamento> agendamentos = estudio.getAgendamentos();
+
+        if (agendamentos.isEmpty()) {
+            System.out.println("Nenhum agendamento cadastrado.");
+            return;
+        }
+
+        System.out.println("\n--- Agendamentos ---");
+
+        for (int i = 0; i < agendamentos.size(); i++) {
+            Agendamento agendamento = agendamentos.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + agendamento.getInicio().format(formatoDataHora)
+                    + " | Cliente: " + agendamento.getCliente().getNome()
+                    + " | Profissional: "
+                    + agendamento.getProfissional().getNome()
+                    + " | Status: "
+                    + agendamento.getStatus().getDescricao()
+                    + " | Valor: R$ "
+                    + String.format("%.2f",
+                            agendamento.getValorCombinado()));
+        }
+    }
+
+    private void consultarDisponibilidade() {
+        System.out.println("\n--- Consultar disponibilidade ---");
+
+        Profissional profissional = selecionarProfissional();
+        if (profissional == null) {
+            return;
+        }
+
+        LocalDateTime inicio = leitor.lerDataHora(
+                "Data e hora (dd/MM/yyyy HH:mm): ");
+        if (inicio == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (inicio.isBefore(LocalDateTime.now())) {
+            System.out.println("A data e hora informadas estão no passado.");
+            return;
+        }
+
+        Integer minutos = leitor.lerInteiro("Duração (minutos): ");
+        if (minutos == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (minutos <= 0) {
+            System.out.println("A duração deve ser maior que zero.");
+            return;
+        }
+
+        boolean disponivel = profissional.getAgenda().verificarDisponibilidade(
+                inicio, Duration.ofMinutes(minutos));
+
+        if (disponivel) {
+            System.out.println("Horário disponível.");
+        } else {
+            System.out.println("Horário indisponível: já existe um atendimento "
+                    + "nesse período para este profissional.");
+        }
+    }
+
+    private void listarProximosAgendamentos() {
+        ArrayList<Agendamento> agendamentos = estudio.getAgendamentos();
+        ArrayList<Agendamento> proximos = new ArrayList<>();
+        LocalDateTime agora = LocalDateTime.now();
+
+        for (Agendamento agendamento : agendamentos) {
+            if (agendamento.getStatus() == StatusAgendamento.AGENDADO
+                    && !agendamento.getInicio().isBefore(agora)) {
+                proximos.add(agendamento);
+            }
+        }
+
+        for (int i = 1; i < proximos.size(); i++) {
+            Agendamento atual = proximos.get(i);
+            int j = i - 1;
+
+            while (j >= 0
+                    && proximos.get(j).getInicio()
+                            .isAfter(atual.getInicio())) {
+                proximos.set(j + 1, proximos.get(j));
+                j--;
+            }
+
+            proximos.set(j + 1, atual);
+        }
+
+        if (proximos.isEmpty()) {
+            System.out.println("Nenhum agendamento futuro.");
+            return;
+        }
+
+        System.out.println("\n--- Próximos agendamentos ---");
+
+        for (int i = 0; i < proximos.size(); i++) {
+            Agendamento agendamento = proximos.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + agendamento.getInicio().format(formatoDataHora)
+                    + " | Cliente: " + agendamento.getCliente().getNome()
+                    + " | Profissional: "
+                    + agendamento.getProfissional().getNome());
         }
     }
 
     private void menuSessoes() {
-        System.out.println("\n===== SESSÕES =====");
-        System.out.println("1. Registrar sessão realizada");
-        System.out.println("2. Histórico de sessões por cliente");
-        System.out.println("3. Consultar sessões por profissional");
-        System.out.println("0. Voltar");
+        int opcao;
 
-        int opcao = lerOpcao();
+        do {
+            System.out.println("\n===== SESSÕES =====");
+            System.out.println("1. Registrar sessão realizada");
+            System.out.println("2. Histórico de sessões por cliente");
+            System.out.println("3. Consultar sessões por profissional");
+            System.out.println("0. Voltar");
 
-        switch (opcao) {
-            case 1:
+            opcao = lerOpcao();
+
+            switch (opcao) {
+                case 1:
+                    registrarSessao();
+                    break;
+
+                case 2:
+                case 3:
+                    System.out.println("Consulta disponível na Onda 3 "
+                            + "(Relatórios).");
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
+    }
+
+    private void registrarSessao() {
+        System.out.println("\n--- Registrar sessão ---");
+
+        Agendamento agendamento = selecionarAgendamento();
+        if (agendamento == null) {
+            return;
+        }
+
+        if (agendamento.getStatus() != StatusAgendamento.AGENDADO) {
+            System.out.println("Selecione um agendamento com status agendado.");
+            return;
+        }
+
+        Double valorMateriais = leitor.lerDoubleComZeroPadrao(
+                "Valor de materiais (R$; Enter para 0): ");
+        if (valorMateriais == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (valorMateriais < 0) {
+            System.out.println("O valor de materiais não pode ser negativo.");
+            return;
+        }
+
+        Double descontoPercentual = leitor.lerDoubleComZeroPadrao(
+                "Desconto (%); Enter para 0: ");
+        if (descontoPercentual == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (descontoPercentual < 0 || descontoPercentual > 100) {
+            System.out.println("O desconto deve estar entre 0 e 100.");
+            return;
+        }
+
+        String observacoes = leitor.lerTextoOpcional(
+                "Observações (Enter para nenhuma): ");
+        if (observacoes == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        Sessao sessao = new Sessao(agendamento, LocalDateTime.now(),
+                valorMateriais, descontoPercentual, observacoes);
+
+        boolean adicionarItens = true;
+
+        while (adicionarItens) {
+            Procedimento procedimento = selecionarProcedimento();
+
+            if (procedimento == null) {
+                if (sessao.getItens().isEmpty()) {
+                    System.out.println(
+                            "A sessão precisa de pelo menos um item.");
+                    return;
+                }
+
                 break;
-            case 2:
+            }
+
+            Integer quantidade = leitor.lerInteiro("Quantidade: ");
+
+            if (quantidade == null) {
+                if (sessao.getItens().isEmpty()) {
+                    System.out.println(
+                            "A sessão precisa de pelo menos um item.");
+                    return;
+                }
+
                 break;
-            case 3:
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida!");
+            }
+
+            if (quantidade <= 0) {
+                System.out.println("A quantidade deve ser maior que zero.");
+                continue;
+            }
+
+            double valorUnitario = procedimento.calcularValor();
+            ItemSessao item = new ItemSessao(procedimento, quantidade,
+                    valorUnitario);
+            sessao.adicionarItem(item);
+
+            System.out.println("Item adicionado: " + procedimento.getNome()
+                    + " | Quantidade: " + quantidade
+                    + " | Subtotal: R$ "
+                    + String.format("%.2f", item.getSubtotal()));
+
+            Boolean continuar = leitor.lerSimNao(
+                    "Adicionar outro item? (s/n): ");
+
+            if (continuar == null || !continuar) {
+                adicionarItens = false;
+            }
+        }
+
+        try {
+            estudio.registrarSessao(sessao);
+
+            System.out.println("Sessão registrada com sucesso!");
+            System.out.println("Valor final: R$ "
+                    + String.format("%.2f", sessao.getValorFinal()));
+            System.out.println("Comissão: R$ "
+                    + String.format("%.2f", sessao.getComissao()));
+
+            Boolean desejaRetorno = leitor.lerSimNao(
+                    "Deseja agendar o retorno? (s/n): ");
+
+            if (desejaRetorno != null && desejaRetorno) {
+                agendarRetornoParaSessao(sessao);
+            }
+        } catch (RegistroNaoEncontradoException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (OperacaoInvalidaException e) {
+            System.out.println("Operação inválida: " + e.getMessage());
+        } catch (DadosInvalidosException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dados inválidos: " + e.getMessage());
+        }
+    }
+
+    private void agendarRetornoParaSessao(Sessao sessao) {
+        LocalDate previsto = sessao.getRetornoPrevisto();
+
+        if (previsto != null) {
+            System.out.println("Retorno previsto para: "
+                    + previsto.format(formatoData));
+        }
+
+        LocalDateTime inicio = leitor.lerDataHora(
+                "Data e hora do retorno (dd/MM/yyyy HH:mm): ");
+        if (inicio == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        Integer minutos = leitor.lerInteiro(
+                "Duração do retorno (minutos): ");
+        if (minutos == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (minutos <= 0) {
+            System.out.println("A duração deve ser maior que zero.");
+            return;
+        }
+
+        try {
+            Retorno retorno = new Retorno(sessao, inicio,
+                    Duration.ofMinutes(minutos));
+            estudio.agendarRetorno(retorno);
+
+            System.out.println("Retorno agendado com sucesso!");
+        } catch (RegistroNaoEncontradoException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (ConflitoHorarioException e) {
+            System.out.println("Conflito de horário: " + e.getMessage());
+        } catch (DadosInvalidosException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dados inválidos: " + e.getMessage());
         }
     }
 
     private void menuOrcamentos() {
-        System.out.println("\n===== ORÇAMENTOS =====");
-        System.out.println("1. Criar orçamento");
-        System.out.println("2. Consultar orçamentos");
-        System.out.println("3. Aprovar orçamento");
-        System.out.println("4. Recusar orçamento");
-        System.out.println("5. Consultar orçamentos pendentes");
-        System.out.println("0. Voltar");
+        int opcao;
 
-        int opcao = lerOpcao();
+        do {
+            System.out.println("\n===== ORÇAMENTOS =====");
+            System.out.println("1. Criar orçamento");
+            System.out.println("2. Consultar orçamentos");
+            System.out.println("3. Aprovar orçamento");
+            System.out.println("4. Recusar orçamento");
+            System.out.println("5. Consultar orçamentos pendentes");
+            System.out.println("0. Voltar");
 
-        switch (opcao) {
-            case 1:
+            opcao = lerOpcao();
+
+            switch (opcao) {
+                case 1:
+                    criarOrcamento();
+                    break;
+
+                case 2:
+                    consultarOrcamento();
+                    break;
+
+                case 3:
+                    aprovarOrcamento();
+                    break;
+
+                case 4:
+                    recusarOrcamento();
+                    break;
+
+                case 5:
+                    listarOrcamentosPendentes();
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
+    }
+
+    private void criarOrcamento() {
+        System.out.println("\n--- Novo orçamento ---");
+
+        Cliente cliente = selecionarCliente();
+        if (cliente == null) {
+            return;
+        }
+
+        LocalDate hoje = LocalDate.now();
+        LocalDate validade = leitor.lerData(
+                "Validade do orçamento (dd/MM/yyyy): ");
+        if (validade == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        Double descontoPercentual = leitor.lerDoubleComZeroPadrao(
+                "Desconto (%); Enter para 0: ");
+        if (descontoPercentual == null) {
+            mensagemCancelada();
+            return;
+        }
+
+        if (descontoPercentual < 0 || descontoPercentual > 100) {
+            System.out.println("O desconto deve estar entre 0 e 100.");
+            return;
+        }
+
+        Orcamento orcamento;
+
+        try {
+            orcamento = new Orcamento(cliente, hoje, validade,
+                    descontoPercentual);
+        } catch (IllegalArgumentException e) {
+            System.out.println("Dados inválidos: " + e.getMessage());
+            return;
+        }
+
+        boolean adicionarItens = true;
+
+        while (adicionarItens) {
+            Procedimento procedimento = selecionarProcedimento();
+
+            if (procedimento == null) {
+                if (orcamento.getItens().isEmpty()) {
+                    System.out.println(
+                            "O orçamento precisa de pelo menos um item.");
+                    return;
+                }
+
                 break;
-            case 2:
+            }
+
+            Integer quantidade = leitor.lerInteiro("Quantidade: ");
+
+            if (quantidade == null) {
+                if (orcamento.getItens().isEmpty()) {
+                    System.out.println(
+                            "O orçamento precisa de pelo menos um item.");
+                    return;
+                }
+
                 break;
-            case 3:
-                break;
-            case 4:
-                break;
-            case 5:
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida!");
+            }
+
+            if (quantidade <= 0) {
+                System.out.println("A quantidade deve ser maior que zero.");
+                continue;
+            }
+
+            double valorUnitario = procedimento.calcularValor();
+            ItemOrcamento item = new ItemOrcamento(procedimento, quantidade,
+                    valorUnitario);
+            orcamento.adicionarItem(item);
+
+            System.out.println("Item adicionado: " + procedimento.getNome()
+                    + " | Quantidade: " + quantidade
+                    + " | Subtotal: R$ "
+                    + String.format("%.2f", item.getSubtotal()));
+
+            Boolean continuar = leitor.lerSimNao(
+                    "Adicionar outro item? (s/n): ");
+
+            if (continuar == null || !continuar) {
+                adicionarItens = false;
+            }
+        }
+
+        try {
+            estudio.novoOrcamento(orcamento);
+
+            System.out.println("Orçamento criado com sucesso!");
+            exibirOrcamento(orcamento);
+        } catch (DadosInvalidosException e) {
+            System.out.println("Erro: " + e.getMessage());
+        }
+    }
+
+    private void consultarOrcamento() {
+        System.out.println("\n--- Consultar orçamento ---");
+
+        Orcamento orcamento = selecionarOrcamento();
+        if (orcamento == null) {
+            return;
+        }
+
+        exibirOrcamento(orcamento);
+    }
+
+    private void exibirOrcamento(Orcamento orcamento) {
+        System.out.println("\n--- Detalhes do orçamento ---");
+        System.out.println("Cliente: " + orcamento.getCliente().getNome());
+        System.out.println("Criado em: "
+                + orcamento.getCriadoEm().format(formatoData));
+        System.out.println("Validade: "
+                + orcamento.getValidade().format(formatoData));
+        System.out.println("Status: " + orcamento.getStatus());
+        System.out.println("Desconto: " + orcamento.getDescontoPercentual()
+                + "%");
+        System.out.println("Itens:");
+
+        for (ItemOrcamento item : orcamento.getItens()) {
+            System.out.println("- " + item.getProcedimento().getNome()
+                    + " | Quantidade: " + item.getQuantidade()
+                    + " | Unitário: R$ "
+                    + String.format("%.2f", item.getValorUnitario())
+                    + " | Subtotal: R$ "
+                    + String.format("%.2f", item.getSubtotal()));
+        }
+
+        System.out.println("Total: R$ "
+                + String.format("%.2f", orcamento.getTotal()));
+    }
+
+    private void aprovarOrcamento() {
+        System.out.println("\n--- Aprovar orçamento ---");
+
+        Orcamento orcamento = selecionarOrcamento();
+        if (orcamento == null) {
+            return;
+        }
+
+        try {
+            estudio.aprovarOrcamento(orcamento.getId());
+
+            System.out.println("Orçamento aprovado com sucesso!");
+        } catch (RegistroNaoEncontradoException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (OperacaoInvalidaException e) {
+            System.out.println("Operação inválida: " + e.getMessage());
+        }
+    }
+
+    private void recusarOrcamento() {
+        System.out.println("\n--- Recusar orçamento ---");
+
+        Orcamento orcamento = selecionarOrcamento();
+        if (orcamento == null) {
+            return;
+        }
+
+        try {
+            estudio.recusarOrcamento(orcamento.getId());
+
+            System.out.println("Orçamento recusado com sucesso!");
+        } catch (RegistroNaoEncontradoException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (OperacaoInvalidaException e) {
+            System.out.println("Operação inválida: " + e.getMessage());
+        }
+    }
+
+    private void listarOrcamentosPendentes() {
+        ArrayList<Orcamento> orcamentos = estudio.getOrcamentos();
+        boolean encontrou = false;
+        int contador = 0;
+
+        System.out.println("\n--- Orçamentos pendentes ---");
+
+        for (int i = 0; i < orcamentos.size(); i++) {
+            Orcamento orcamento = orcamentos.get(i);
+
+            if (orcamento.getStatus() == StatusOrcamento.PENDENTE) {
+                contador++;
+                System.out.println(contador + ". "
+                        + orcamento.getCliente().getNome()
+                        + " | Criado em: "
+                        + orcamento.getCriadoEm().format(formatoData)
+                        + " | Validade: "
+                        + orcamento.getValidade().format(formatoData)
+                        + " | Total: R$ "
+                        + String.format("%.2f", orcamento.getTotal()));
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou) {
+            System.out.println("Nenhum orçamento pendente.");
         }
     }
 
     private void menuRetornos() {
-        System.out.println("\n===== RETORNOS =====");
-        System.out.println("1. Agendar retorno");
-        System.out.println("2. Consultar retornos pendentes");
-        System.out.println("3. Cancelar retorno");
-        System.out.println("0. Voltar");
+        int opcao;
 
-        int opcao = lerOpcao();
+        do {
+            System.out.println("\n===== RETORNOS =====");
+            System.out.println("1. Agendar retorno");
+            System.out.println("2. Consultar retornos pendentes");
+            System.out.println("3. Cancelar retorno");
+            System.out.println("0. Voltar");
 
-        switch (opcao) {
-            case 1:
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida!");
+            opcao = lerOpcao();
+
+            switch (opcao) {
+                case 1:
+                    agendarRetorno();
+                    break;
+
+                case 2:
+                    listarRetornosPendentes();
+                    break;
+
+                case 3:
+                    cancelarRetorno();
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
+    }
+
+    private void agendarRetorno() {
+        System.out.println("\n--- Agendar retorno ---");
+
+        Sessao sessao = selecionarSessao();
+        if (sessao == null) {
+            return;
+        }
+
+        agendarRetornoParaSessao(sessao);
+    }
+
+    private void listarRetornosPendentes() {
+        ArrayList<Retorno> retornos = estudio.getRetornos();
+        boolean encontrou = false;
+        int contador = 0;
+        LocalDateTime agora = LocalDateTime.now();
+
+        System.out.println("\n--- Retornos pendentes ---");
+
+        for (int i = 0; i < retornos.size(); i++) {
+            Retorno retorno = retornos.get(i);
+
+            if (retorno.getStatus() == StatusAgendamento.AGENDADO
+                    && !retorno.getInicio().isBefore(agora)) {
+                contador++;
+                System.out.println(contador + ". "
+                        + retorno.getInicio().format(formatoDataHora)
+                        + " | Cliente: "
+                        + retorno.getSessao().getAgendamento().getCliente()
+                                .getNome()
+                        + " | Profissional: "
+                        + retorno.getSessao().getAgendamento()
+                                .getProfissional().getNome());
+                encontrou = true;
+            }
+        }
+
+        if (!encontrou) {
+            System.out.println("Nenhum retorno pendente.");
+        }
+    }
+
+    private void cancelarRetorno() {
+        System.out.println("\n--- Cancelar retorno ---");
+
+        Retorno retorno = selecionarRetorno();
+        if (retorno == null) {
+            return;
+        }
+
+        try {
+            estudio.cancelarRetorno(retorno.getId());
+
+            System.out.println("Retorno cancelado com sucesso!");
+        } catch (RegistroNaoEncontradoException e) {
+            System.out.println("Erro: " + e.getMessage());
+        } catch (OperacaoInvalidaException e) {
+            System.out.println("Operação inválida: " + e.getMessage());
         }
     }
 
     private void menuRelatorios() {
-        System.out.println("\n===== RELATÓRIOS =====");
-        System.out.println("1. Histórico completo do cliente");
-        System.out.println("2. Agenda de profissional por data");
-        System.out.println("3. Próximos atendimentos");
-        System.out.println("4. Tempo até a próxima sessão");
-        System.out.println("5. Faturamento por profissional");
-        System.out.println("6. Procedimentos mais realizados");
-        System.out.println("7. Retornos pendentes");
-        System.out.println("0. Voltar");
+        int opcao;
 
-        int opcao = lerOpcao();
+        do {
+            System.out.println("\n===== RELATÓRIOS =====");
+            System.out.println("1. Histórico completo do cliente");
+            System.out.println("2. Agenda de profissional por data");
+            System.out.println("3. Próximos atendimentos");
+            System.out.println("4. Tempo até a próxima sessão");
+            System.out.println("5. Faturamento por profissional");
+            System.out.println("6. Procedimentos mais realizados");
+            System.out.println("7. Retornos pendentes");
+            System.out.println("0. Voltar");
 
-        switch (opcao) {
-            case 1:
-                break;
-            case 2:
-                break;
-            case 3:
-                break;
-            case 4:
-                break;
-            case 5:
-                break;
-            case 6:
-                break;
-            case 7:
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida!");
-        }
+            opcao = lerOpcao();
+
+            switch (opcao) {
+                case 1:
+                case 2:
+                case 3:
+                case 4:
+                case 5:
+                case 6:
+                case 7:
+                    System.out.println(
+                            "Relatório disponível na Onda 3.");
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
     }
 
     private void menuDados() {
-        System.out.println("\n===== DADOS DO SISTEMA =====");
-        System.out.println("1. Salvar dados");
-        System.out.println("2. Carregar dados");
-        System.out.println("0. Voltar");
+        int opcao;
 
-        int opcao = lerOpcao();
+        do {
+            System.out.println("\n===== DADOS DO SISTEMA =====");
+            System.out.println("1. Salvar dados");
+            System.out.println("2. Carregar dados");
+            System.out.println("0. Voltar");
 
-        switch (opcao) {
-            case 1:
-                break;
-            case 2:
-                break;
-            case 0:
-                break;
-            default:
-                System.out.println("Opção inválida!");
+            opcao = lerOpcao();
+
+            switch (opcao) {
+                case 1:
+                case 2:
+                    System.out.println("Persistência disponível na Onda 4.");
+                    break;
+
+                case 0:
+                    break;
+
+                default:
+                    System.out.println("Opção inválida!");
+            }
+        } while (opcao != 0);
+    }
+
+    private Cliente selecionarCliente() {
+        ArrayList<Cliente> clientes = estudio.getClientes();
+
+        if (clientes.isEmpty()) {
+            System.out.println("Nenhum cliente cadastrado.");
+            return null;
         }
+
+        System.out.println("\n--- Clientes ---");
+
+        for (int i = 0; i < clientes.size(); i++) {
+            Cliente cliente = clientes.get(i);
+
+            System.out.println((i + 1) + ". " + cliente.getNome()
+                    + " | CPF: " + cliente.getCpf());
+        }
+
+        Integer indice = leitor.lerInteiro(
+                "Escolha o cliente (0 para cancelar): ");
+
+        if (indice == null) {
+            mensagemCancelada();
+            return null;
+        }
+
+        if (indice < 1 || indice > clientes.size()) {
+            System.out.println("Cliente inválido.");
+            return null;
+        }
+
+        return clientes.get(indice - 1);
+    }
+
+    private Profissional selecionarProfissional() {
+        ArrayList<Profissional> profissionais = estudio.getProfissionais();
+
+        if (profissionais.isEmpty()) {
+            System.out.println("Nenhum profissional cadastrado.");
+            return null;
+        }
+
+        System.out.println("\n--- Profissionais ---");
+
+        for (int i = 0; i < profissionais.size(); i++) {
+            Profissional profissional = profissionais.get(i);
+
+            System.out.println((i + 1) + ". " + profissional.getNome()
+                    + " | Especialidade: "
+                    + profissional.getEspecialidade());
+        }
+
+        Integer indice = leitor.lerInteiro(
+                "Escolha o profissional (0 para cancelar): ");
+
+        if (indice == null) {
+            mensagemCancelada();
+            return null;
+        }
+
+        if (indice < 1 || indice > profissionais.size()) {
+            System.out.println("Profissional inválido.");
+            return null;
+        }
+
+        return profissionais.get(indice - 1);
+    }
+
+    private Procedimento selecionarProcedimento() {
+        ArrayList<Procedimento> procedimentos = estudio.getProcedimentos();
+
+        if (procedimentos.isEmpty()) {
+            System.out.println("Nenhum procedimento cadastrado.");
+            return null;
+        }
+
+        System.out.println("\n--- Procedimentos ---");
+
+        for (int i = 0; i < procedimentos.size(); i++) {
+            Procedimento procedimento = procedimentos.get(i);
+
+            System.out.println((i + 1) + ". " + procedimento.getNome()
+                    + " | Tipo: " + procedimento.getTipo()
+                    + " | Valor: R$ "
+                    + String.format("%.2f", procedimento.calcularValor()));
+        }
+
+        Integer indice = leitor.lerInteiro(
+                "Escolha o procedimento (0 para cancelar): ");
+
+        if (indice == null) {
+            mensagemCancelada();
+            return null;
+        }
+
+        if (indice < 1 || indice > procedimentos.size()) {
+            System.out.println("Procedimento inválido.");
+            return null;
+        }
+
+        return procedimentos.get(indice - 1);
+    }
+
+    private Agendamento selecionarAgendamento() {
+        ArrayList<Agendamento> agendamentos = estudio.getAgendamentos();
+
+        if (agendamentos.isEmpty()) {
+            System.out.println("Nenhum agendamento cadastrado.");
+            return null;
+        }
+
+        System.out.println("\n--- Agendamentos ---");
+
+        for (int i = 0; i < agendamentos.size(); i++) {
+            Agendamento agendamento = agendamentos.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + agendamento.getInicio().format(formatoDataHora)
+                    + " | Cliente: " + agendamento.getCliente().getNome()
+                    + " | Profissional: "
+                    + agendamento.getProfissional().getNome()
+                    + " | Status: "
+                    + agendamento.getStatus().getDescricao());
+        }
+
+        Integer indice = leitor.lerInteiro(
+                "Escolha o agendamento (0 para cancelar): ");
+
+        if (indice == null) {
+            mensagemCancelada();
+            return null;
+        }
+
+        if (indice < 1 || indice > agendamentos.size()) {
+            System.out.println("Agendamento inválido.");
+            return null;
+        }
+
+        return agendamentos.get(indice - 1);
+    }
+
+    private Sessao selecionarSessao() {
+        ArrayList<Sessao> sessoes = estudio.getSessoes();
+
+        if (sessoes.isEmpty()) {
+            System.out.println("Nenhuma sessão registrada.");
+            return null;
+        }
+
+        System.out.println("\n--- Sessões ---");
+
+        for (int i = 0; i < sessoes.size(); i++) {
+            Sessao sessao = sessoes.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + sessao.getRealizadoEm().format(formatoDataHora)
+                    + " | Cliente: "
+                    + sessao.getAgendamento().getCliente().getNome()
+                    + " | Valor final: R$ "
+                    + String.format("%.2f", sessao.getValorFinal()));
+        }
+
+        Integer indice = leitor.lerInteiro(
+                "Escolha a sessão (0 para cancelar): ");
+
+        if (indice == null) {
+            mensagemCancelada();
+            return null;
+        }
+
+        if (indice < 1 || indice > sessoes.size()) {
+            System.out.println("Sessão inválida.");
+            return null;
+        }
+
+        return sessoes.get(indice - 1);
+    }
+
+    private Orcamento selecionarOrcamento() {
+        ArrayList<Orcamento> orcamentos = estudio.getOrcamentos();
+
+        if (orcamentos.isEmpty()) {
+            System.out.println("Nenhum orçamento cadastrado.");
+            return null;
+        }
+
+        System.out.println("\n--- Orçamentos ---");
+
+        for (int i = 0; i < orcamentos.size(); i++) {
+            Orcamento orcamento = orcamentos.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + orcamento.getCliente().getNome()
+                    + " | Criado em: "
+                    + orcamento.getCriadoEm().format(formatoData)
+                    + " | Total: R$ "
+                    + String.format("%.2f", orcamento.getTotal())
+                    + " | Status: " + orcamento.getStatus());
+        }
+
+        Integer indice = leitor.lerInteiro(
+                "Escolha o orçamento (0 para cancelar): ");
+
+        if (indice == null) {
+            mensagemCancelada();
+            return null;
+        }
+
+        if (indice < 1 || indice > orcamentos.size()) {
+            System.out.println("Orçamento inválido.");
+            return null;
+        }
+
+        return orcamentos.get(indice - 1);
+    }
+
+    private Retorno selecionarRetorno() {
+        ArrayList<Retorno> retornos = estudio.getRetornos();
+
+        if (retornos.isEmpty()) {
+            System.out.println("Nenhum retorno cadastrado.");
+            return null;
+        }
+
+        System.out.println("\n--- Retornos ---");
+
+        for (int i = 0; i < retornos.size(); i++) {
+            Retorno retorno = retornos.get(i);
+
+            System.out.println((i + 1) + ". "
+                    + retorno.getInicio().format(formatoDataHora)
+                    + " | Cliente: "
+                    + retorno.getSessao().getAgendamento().getCliente()
+                            .getNome()
+                    + " | Status: "
+                    + retorno.getStatus().getDescricao());
+        }
+
+        Integer indice = leitor.lerInteiro(
+                "Escolha o retorno (0 para cancelar): ");
+
+        if (indice == null) {
+            mensagemCancelada();
+            return null;
+        }
+
+        if (indice < 1 || indice > retornos.size()) {
+            System.out.println("Retorno inválido.");
+            return null;
+        }
+
+        return retornos.get(indice - 1);
+    }
+
+    private void mensagemCancelada() {
+        System.out.println("Operação cancelada.");
     }
 }

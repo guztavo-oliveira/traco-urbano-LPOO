@@ -21,7 +21,8 @@ public class Agendamento implements Agendavel {
     public Agendamento(String id, Cliente cliente, Profissional profissional,
             LocalDateTime inicio, Duration duracao, double valorCombinado,
             StatusAgendamento status) {
-        validarDados(id, inicio, duracao, valorCombinado, status);
+        validarDados(id, cliente, profissional, inicio, duracao,
+                valorCombinado, status);
         this.id = id;
         this.cliente = cliente;
         this.profissional = profissional;
@@ -31,9 +32,11 @@ public class Agendamento implements Agendavel {
         this.status = status;
     }
 
-    private void validarDados(String id, LocalDateTime inicio, Duration duracao,
+    private void validarDados(String id, Cliente cliente,
+            Profissional profissional, LocalDateTime inicio, Duration duracao,
             double valorCombinado, StatusAgendamento status) {
-        if (id == null || id.isBlank() || inicio == null || duracao == null
+        if (id == null || id.isBlank() || cliente == null || profissional == null
+                || inicio == null || duracao == null
                 || duracao.isZero() || duracao.isNegative()
                 || valorCombinado < 0 || status == null) {
             throw new IllegalArgumentException("Dados do agendamento inválidos.");

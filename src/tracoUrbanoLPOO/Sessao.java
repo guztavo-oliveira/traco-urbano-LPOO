@@ -94,6 +94,10 @@ public class Sessao {
     }
 
     public LocalDate getRetornoPrevisto() {
+        if (itens.isEmpty()) {
+            return null;
+        }
+
         int maiorPrazo = 0;
 
         for (ItemSessao item : itens) {
