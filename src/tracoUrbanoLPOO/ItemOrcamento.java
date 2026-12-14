@@ -45,4 +45,9 @@ public class ItemOrcamento {
     public double getSubtotal() {
         return quantidade * valorUnitario;
     }
+
+    public String gerarLinhaArquivo(String orcamentoId) {
+        return id + ";" + orcamentoId + ";" + procedimento.getId() + ";"
+                + quantidade + ";" + valorUnitario;
+    }
 }

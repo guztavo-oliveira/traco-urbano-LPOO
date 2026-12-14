@@ -45,16 +45,4 @@ public class Cliente extends Pessoa {
     public String gerarLinhaArquivo() {
         return super.gerarLinhaArquivo() + ";" + dataNascimento;
     }
-
-    @Override
-    public String toString() {
-        return "{" +
-                "id='" + getId() + '\'' +
-                ", nome='" + getNome() + '\'' +
-                ", cpf='" + getCpf() + '\'' +
-                ", email='" + getEmail() + '\'' +
-                ", telefone='" + getTelefone() + '\'' +
-                ", dataNascimento=" + dataNascimento +
-                '}';
-    }
 }

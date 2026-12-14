@@ -131,6 +131,7 @@ direction TB
         -double descontoPercentual
         -StatusOrcamento status
         +adicionarItem(ItemOrcamento item) void
+        +adicionarItemCarregado(ItemOrcamento item) void
         +getTotal() double
         +aprovar() void
         +recusar() void
@@ -189,7 +190,9 @@ direction TB
     +novoOrcamento(Orcamento orcamento) void
     +aprovarOrcamento(String id) void
     +recusarOrcamento(String id) void
-}
+    +salvarDados() void
+    +recarregarDados() void
+    }
 
 class ValidadorAgendamento {
 +validar(Agendavel agendavel, ArrayList~Agendavel~ agendaveis) void
@@ -197,25 +200,41 @@ class ValidadorAgendamento {
 }
 
 class Relatorios {
++sessoesDoCliente(String clienteId) List
++sessoesDoProfissional(String profissionalId) List
++agendaDoProfissional(String profissionalId, LocalDate data) List
 +proximosAgendamentos() List
-+tempoAteProximaSessao(int clienteId) Duration
-+historicoCliente(int clienteId) List
-+agendaProfissional(int profissionalId, LocalDate data) List
-+faturamentoPorProfissional() Map
++proximoAgendamento() Agendamento
++quantidadeDeSessoesDoProfissional(String profissionalId) int
++faturamentoDoProfissional(String profissionalId) double
++comissaoDoProfissional(String profissionalId) double
++procedimentosMaisRealizados() List
 +retornosPendentes() List
 +orcamentosPendentes() List
++orcamentosVencidos() List
 }
 
-class RepositorioCsv {
-+salvar(Estudio estudio) void
-+carregar(Estudio estudio) void
-+salvarClientes() void
-+salvarProfissionais() void
-+salvarProcedimentos() void
-+salvarAgendamentos() void
-+salvarSessoes() void
-+salvarOrcamentos() void
-+salvarRetornos() void
+class ResumoProcedimento {
+-Procedimento procedimento
+-int quantidade
+-double valorTotal
++adicionar(int quantidade, double valor) void
+}
+
+class EstudioArquivo {
++criarArquivoCsvSeNecessario(Path caminho, String cabecalho) void
++carregarDados(ArrayList clientes, ArrayList profissionais, ArrayList procedimentos, ArrayList agendamentos, ArrayList sessoes, ArrayList orcamentos, ArrayList retornos) void
++salvarDados(ArrayList clientes, ArrayList profissionais, ArrayList procedimentos, ArrayList agendamentos, ArrayList sessoes, ArrayList orcamentos, ArrayList retornos) void
++salvarCliente(Cliente cliente) void
++salvarProfissional(Profissional profissional) void
++salvarProcedimento(Procedimento procedimento) void
++salvarAgendamento(Agendamento agendamento) void
++salvarSessao(Sessao sessao) void
++salvarOrcamento(Orcamento orcamento) void
++salvarRetorno(Retorno retorno) void
++reescreverAgendamentos(ArrayList agendamentos) void
++reescreverOrcamentos(ArrayList orcamentos) void
++reescreverRetornos(ArrayList retornos) void
 }
 
 class Menu {
@@ -237,8 +256,13 @@ class OperacaoInvalidaException
 %% Todas herdam diretamente de java.lang.Exception
 
 Agenda --> ValidadorAgendamento : utiliza
-Estudio --> Relatorios : disponibiliza
-Estudio --> RepositorioCsv : utiliza
+Relatorios --> Estudio : consulta
+Relatorios --> ResumoProcedimento : produz
+Menu --> Relatorios : utiliza
+Estudio --> EstudioArquivo : utiliza
+%% EstudioArquivo lê e grava em dados/: clientes.csv, profissionais.csv,
+%% tatuagem.csv, piercing.csv, retoque.csv, agendamentos.csv, sessoes.csv,
+%% itens_sessao.csv, orcamentos.csv, itens_orcamento.csv e retornos.csv
 Menu --> Estudio : utiliza
 Main --> Menu : inicia
 

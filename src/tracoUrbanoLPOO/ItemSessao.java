@@ -45,4 +45,9 @@ public class ItemSessao {
     public double getSubtotal() {
         return quantidade * valorUnitario;
     }
+
+    public String gerarLinhaArquivo(String sessaoId) {
+        return id + ";" + sessaoId + ";" + procedimento.getId() + ";"
+                + quantidade + ";" + valorUnitario;
+    }
 }

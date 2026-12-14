@@ -65,4 +65,9 @@ public class Retorno implements Agendavel {
 
         status = StatusAgendamento.CANCELADO;
     }
+
+    public String gerarLinhaArquivo() {
+        return id + ";" + sessao.getId() + ";" + inicio + ";" + duracao + ";"
+                + status.name();
+    }
 }

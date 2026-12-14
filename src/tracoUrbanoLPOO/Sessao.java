@@ -109,4 +109,9 @@ public class Sessao {
 
         return realizadoEm.toLocalDate().plusDays(maiorPrazo);
     }
+
+    public String gerarLinhaArquivo() {
+        return id + ";" + agendamento.getId() + ";" + realizadoEm + ";"
+                + valorMateriais + ";" + descontoPercentual + ";" + observacoes;
+    }
 }

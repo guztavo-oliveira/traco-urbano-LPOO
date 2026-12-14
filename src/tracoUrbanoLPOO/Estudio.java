@@ -22,7 +22,8 @@ public class Estudio {
         orcamentos = new ArrayList<>();
         retornos = new ArrayList<>();
         arquivoDados = new EstudioArquivo();
-        arquivoDados.carregarDados(clientes, profissionais, procedimentos, agendamentos);
+        arquivoDados.carregarDados(clientes, profissionais, procedimentos,
+                agendamentos, sessoes, orcamentos, retornos);
     }
 
     public void cadastrarCliente(Cliente cliente) throws DadosInvalidosException {
@@ -175,6 +176,7 @@ public class Estudio {
         profissional.getAgenda().adicionar(agendamento);
 
         agendamentos.add(agendamento);
+        arquivoDados.salvarAgendamento(agendamento);
     }
 
     public void cancelarAgendamento(String id)
@@ -188,6 +190,7 @@ public class Estudio {
 
         agendamento.cancelar();
         agendamento.getProfissional().getAgenda().remover(agendamento);
+        arquivoDados.reescreverAgendamentos(agendamentos);
     }
 
     public void registrarSessao(Sessao sessao)
@@ -213,6 +216,8 @@ public class Estudio {
 
         agendamento.concluir();
         sessoes.add(sessao);
+        arquivoDados.salvarSessao(sessao);
+        arquivoDados.reescreverAgendamentos(agendamentos);
     }
 
     public void agendarRetorno(Retorno retorno)
@@ -238,6 +243,7 @@ public class Estudio {
         profissional.getAgenda().adicionar(retorno);
 
         retornos.add(retorno);
+        arquivoDados.salvarRetorno(retorno);
     }
 
     public void cancelarRetorno(String id)
@@ -252,6 +258,7 @@ public class Estudio {
         retorno.cancelar();
         retorno.getSessao().getAgendamento().getProfissional()
                 .getAgenda().remover(retorno);
+        arquivoDados.reescreverRetornos(retornos);
     }
 
     public void novoOrcamento(Orcamento orcamento)
@@ -266,6 +273,7 @@ public class Estudio {
         }
 
         orcamentos.add(orcamento);
+        arquivoDados.salvarOrcamento(orcamento);
     }
 
     public void aprovarOrcamento(String id)
@@ -278,6 +286,7 @@ public class Estudio {
         }
 
         orcamento.aprovar();
+        arquivoDados.reescreverOrcamentos(orcamentos);
     }
 
     public void recusarOrcamento(String id)
@@ -290,6 +299,7 @@ public class Estudio {
         }
 
         orcamento.recusar();
+        arquivoDados.reescreverOrcamentos(orcamentos);
     }
 
     public ArrayList<Cliente> getClientes() {
@@ -318,6 +328,23 @@ public class Estudio {
 
     public ArrayList<Retorno> getRetornos() {
         return new ArrayList<>(retornos);
+    }
+
+    public void salvarDados() {
+        arquivoDados.salvarDados(clientes, profissionais, procedimentos,
+                agendamentos, sessoes, orcamentos, retornos);
+    }
+
+    public void recarregarDados() {
+        clientes.clear();
+        profissionais.clear();
+        procedimentos.clear();
+        agendamentos.clear();
+        sessoes.clear();
+        orcamentos.clear();
+        retornos.clear();
+        arquivoDados.carregarDados(clientes, profissionais, procedimentos,
+                agendamentos, sessoes, orcamentos, retornos);
     }
 
     private Cliente buscarClientePorId(String id) {
