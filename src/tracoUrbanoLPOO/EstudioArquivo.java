@@ -12,30 +12,30 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
 public class EstudioArquivo {
-    private static final String CABECALHO_CLIENTES
+    private String cabecalhoClientes
             = "ID;Nome;CPF;Telefone;Email;Data de Nascimento";
-    private static final String CABECALHO_PROFISSIONAIS
+    private String cabecalhoProfissionais
             = "ID;Nome;CPF;Telefone;Email;Especialidade;Percentual de Comissão";
-    private static final String CABECALHO_TATUAGENS
+    private String cabecalhoTatuagens
             = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;"
             + "Dias para Retorno;Tamanho (cm);Colorida";
-    private static final String CABECALHO_PIERCINGS
+    private String cabecalhoPiercings
             = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;"
             + "Dias para Retorno;Valor da Joia";
-    private static final String CABECALHO_RETOQUES
+    private String cabecalhoRetoques
             = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;"
             + "Dias para Retorno;Descrição";
-    private static final String CABECALHO_AGENDAMENTOS
+    private String cabecalhoAgendamentos
             = "ID;Cliente ID;Profissional ID;Início;Duração;Valor Combinado;Status";
-    private static final String CABECALHO_SESSOES
+    private String cabecalhoSessoes
             = "ID;Agendamento ID;Realizado Em;Valor Materiais;Desconto;Observações";
-    private static final String CABECALHO_ITENS_SESSAO
+    private String cabecalhoItensSessao
             = "ID;Sessão ID;Procedimento ID;Quantidade;Valor Unitário";
-    private static final String CABECALHO_ORCAMENTOS
+    private String cabecalhoOrcamentos
             = "ID;Cliente ID;Criado Em;Validade;Desconto;Status";
-    private static final String CABECALHO_ITENS_ORCAMENTO
+    private String cabecalhoItensOrcamento
             = "ID;Orçamento ID;Procedimento ID;Quantidade;Valor Unitário";
-    private static final String CABECALHO_RETORNOS
+    private String cabecalhoRetornos
             = "ID;Sessão ID;Início;Duração;Status";
 
     private Path caminhoClientesCsv;
@@ -63,22 +63,22 @@ public class EstudioArquivo {
         caminhoItensOrcamentoCsv = Path.of("dados", "itens_orcamento.csv");
         caminhoRetornosCsv = Path.of("dados", "retornos.csv");
 
-        criarArquivoCsvSeNecessario(caminhoClientesCsv, CABECALHO_CLIENTES);
+        criarArquivoCsvSeNecessario(caminhoClientesCsv, cabecalhoClientes);
         criarArquivoCsvSeNecessario(
-                caminhoProfissionaisCsv, CABECALHO_PROFISSIONAIS);
-        criarArquivoCsvSeNecessario(caminhoTatuagemCsv, CABECALHO_TATUAGENS);
-        criarArquivoCsvSeNecessario(caminhoPiercingCsv, CABECALHO_PIERCINGS);
-        criarArquivoCsvSeNecessario(caminhoRetoqueCsv, CABECALHO_RETOQUES);
+                caminhoProfissionaisCsv, cabecalhoProfissionais);
+        criarArquivoCsvSeNecessario(caminhoTatuagemCsv, cabecalhoTatuagens);
+        criarArquivoCsvSeNecessario(caminhoPiercingCsv, cabecalhoPiercings);
+        criarArquivoCsvSeNecessario(caminhoRetoqueCsv, cabecalhoRetoques);
         criarArquivoCsvSeNecessario(
-                caminhoAgendamentosCsv, CABECALHO_AGENDAMENTOS);
-        criarArquivoCsvSeNecessario(caminhoSessoesCsv, CABECALHO_SESSOES);
+                caminhoAgendamentosCsv, cabecalhoAgendamentos);
+        criarArquivoCsvSeNecessario(caminhoSessoesCsv, cabecalhoSessoes);
         criarArquivoCsvSeNecessario(
-                caminhoItensSessaoCsv, CABECALHO_ITENS_SESSAO);
+                caminhoItensSessaoCsv, cabecalhoItensSessao);
         criarArquivoCsvSeNecessario(
-                caminhoOrcamentosCsv, CABECALHO_ORCAMENTOS);
+                caminhoOrcamentosCsv, cabecalhoOrcamentos);
         criarArquivoCsvSeNecessario(
-                caminhoItensOrcamentoCsv, CABECALHO_ITENS_ORCAMENTO);
-        criarArquivoCsvSeNecessario(caminhoRetornosCsv, CABECALHO_RETORNOS);
+                caminhoItensOrcamentoCsv, cabecalhoItensOrcamento);
+        criarArquivoCsvSeNecessario(caminhoRetornosCsv, cabecalhoRetornos);
     }
 
     public void carregarDados(
@@ -182,7 +182,7 @@ public class EstudioArquivo {
             linhas.add(agendamento.gerarLinhaArquivo());
         }
 
-        escreverCsv(caminhoAgendamentosCsv, CABECALHO_AGENDAMENTOS, linhas);
+        escreverCsv(caminhoAgendamentosCsv, cabecalhoAgendamentos, linhas);
     }
 
     public void reescreverOrcamentos(ArrayList<Orcamento> orcamentos) {
@@ -192,7 +192,7 @@ public class EstudioArquivo {
             linhas.add(orcamento.gerarLinhaArquivo());
         }
 
-        escreverCsv(caminhoOrcamentosCsv, CABECALHO_ORCAMENTOS, linhas);
+        escreverCsv(caminhoOrcamentosCsv, cabecalhoOrcamentos, linhas);
     }
 
     public void reescreverRetornos(ArrayList<Retorno> retornos) {
@@ -202,7 +202,7 @@ public class EstudioArquivo {
             linhas.add(retorno.gerarLinhaArquivo());
         }
 
-        escreverCsv(caminhoRetornosCsv, CABECALHO_RETORNOS, linhas);
+        escreverCsv(caminhoRetornosCsv, cabecalhoRetornos, linhas);
     }
 
     private void reescreverClientes(ArrayList<Cliente> clientes) {
@@ -212,7 +212,7 @@ public class EstudioArquivo {
             linhas.add(cliente.gerarLinhaArquivo());
         }
 
-        escreverCsv(caminhoClientesCsv, CABECALHO_CLIENTES, linhas);
+        escreverCsv(caminhoClientesCsv, cabecalhoClientes, linhas);
     }
 
     private void reescreverProfissionais(
@@ -223,7 +223,7 @@ public class EstudioArquivo {
             linhas.add(profissional.gerarLinhaArquivo());
         }
 
-        escreverCsv(caminhoProfissionaisCsv, CABECALHO_PROFISSIONAIS, linhas);
+        escreverCsv(caminhoProfissionaisCsv, cabecalhoProfissionais, linhas);
     }
 
     private void reescreverProcedimentos(
@@ -242,9 +242,9 @@ public class EstudioArquivo {
             }
         }
 
-        escreverCsv(caminhoTatuagemCsv, CABECALHO_TATUAGENS, tatuagens);
-        escreverCsv(caminhoPiercingCsv, CABECALHO_PIERCINGS, piercings);
-        escreverCsv(caminhoRetoqueCsv, CABECALHO_RETOQUES, retoques);
+        escreverCsv(caminhoTatuagemCsv, cabecalhoTatuagens, tatuagens);
+        escreverCsv(caminhoPiercingCsv, cabecalhoPiercings, piercings);
+        escreverCsv(caminhoRetoqueCsv, cabecalhoRetoques, retoques);
     }
 
     private void reescreverSessoes(ArrayList<Sessao> sessoes) {
@@ -259,8 +259,8 @@ public class EstudioArquivo {
             }
         }
 
-        escreverCsv(caminhoSessoesCsv, CABECALHO_SESSOES, linhasSessoes);
-        escreverCsv(caminhoItensSessaoCsv, CABECALHO_ITENS_SESSAO, linhasItens);
+        escreverCsv(caminhoSessoesCsv, cabecalhoSessoes, linhasSessoes);
+        escreverCsv(caminhoItensSessaoCsv, cabecalhoItensSessao, linhasItens);
     }
 
     private void reescreverItensOrcamento(ArrayList<Orcamento> orcamentos) {
@@ -274,7 +274,7 @@ public class EstudioArquivo {
 
         escreverCsv(
                 caminhoItensOrcamentoCsv,
-                CABECALHO_ITENS_ORCAMENTO,
+                cabecalhoItensOrcamento,
                 linhas);
     }
 
