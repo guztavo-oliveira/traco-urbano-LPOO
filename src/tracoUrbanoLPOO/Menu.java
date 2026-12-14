@@ -738,11 +738,24 @@ public class Menu {
             return;
         }
 
-        String observacoes = leitor.lerTextoOpcional(
-                "Observações (Enter para nenhuma): ");
-        if (observacoes == null) {
-            mensagemCancelada();
-            return;
+        String observacoes;
+
+        while (true) {
+            observacoes = leitor.lerTextoOpcional(
+                    "Observações: ");
+
+            if (observacoes == null) {
+                mensagemCancelada();
+                return;
+            }
+
+            if (observacoes.contains(";")) {
+                System.out.println(
+                        "As observações não podem conter ponto e vírgula.");
+                continue;
+            }
+
+            break;
         }
 
         Sessao sessao = new Sessao(agendamento, LocalDateTime.now(),
@@ -1547,8 +1560,13 @@ public class Menu {
 
             switch (opcao) {
                 case 1:
+                    estudio.salvarDados();
+                    System.out.println("Dados salvos em dados/.");
+                    break;
+
                 case 2:
-                    System.out.println("Persistência disponível na Onda 4.");
+                    estudio.recarregarDados();
+                    System.out.println("Dados recarregados do disco.");
                     break;
 
                 case 0:

@@ -75,6 +75,14 @@ public class Orcamento {
         itens.add(item);
     }
 
+    public void adicionarItemCarregado(ItemOrcamento item) {
+        if (item == null) {
+            throw new IllegalArgumentException("O item do orçamento é obrigatório.");
+        }
+
+        itens.add(item);
+    }
+
     public ArrayList<ItemOrcamento> getItens() {
         return new ArrayList<>(itens);
     }
@@ -120,5 +128,10 @@ public class Orcamento {
                 && LocalDate.now().isAfter(validade)) {
             status = StatusOrcamento.VENCIDO;
         }
+    }
+
+    public String gerarLinhaArquivo() {
+        return id + ";" + cliente.getId() + ";" + criadoEm + ";" + validade
+                + ";" + descontoPercentual + ";" + getStatus().name();
     }
 }
