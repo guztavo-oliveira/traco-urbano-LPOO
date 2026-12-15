@@ -3,6 +3,7 @@ package tracoUrbanoLPOO;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
+import java.util.Collections;
 
 public class Relatorios {
     private Estudio estudio;
@@ -211,78 +212,68 @@ public class Relatorios {
 
     private void ordenarSessoesPorData(ArrayList<Sessao> sessoes) {
         for (int i = 1; i < sessoes.size(); i++) {
-            Sessao atual = sessoes.get(i);
-            int j = i - 1;
-
-            while (j >= 0 && sessoes.get(j).getRealizadoEm()
-                    .isAfter(atual.getRealizadoEm())) {
-                sessoes.set(j + 1, sessoes.get(j));
-                j--;
+            for (int j = 0; j < sessoes.size() - 1 - i; j++) {
+                Sessao atual = sessoes.get(j);
+                Sessao proximo = sessoes.get(j + 1);
+                if (atual.getAgendamento().getInicio().isAfter(proximo.getAgendamento().getInicio())) {
+                    sessoes.set(j, proximo);
+                    sessoes.set(j + 1, atual);
+                }
             }
-
-            sessoes.set(j + 1, atual);
         }
     }
 
     private void ordenarAgendaveisPorInicio(ArrayList<Agendavel> agendaveis) {
         for (int i = 1; i < agendaveis.size(); i++) {
-            Agendavel atual = agendaveis.get(i);
-            int j = i - 1;
-
-            while (j >= 0 && agendaveis.get(j).getInicio()
-                    .isAfter(atual.getInicio())) {
-                agendaveis.set(j + 1, agendaveis.get(j));
-                j--;
+            for (int j = 0; j < agendaveis.size() - 1 - i; j++) {
+                Agendavel atual = agendaveis.get(j);
+                Agendavel proximo = agendaveis.get(j + 1);
+                if (atual.getInicio().isAfter(proximo.getInicio())) {
+                    agendaveis.set(j, proximo);
+                    agendaveis.set(j + 1, atual);
+                }
             }
-
-            agendaveis.set(j + 1, atual);
         }
     }
 
     private void ordenarAgendamentosPorInicio(
             ArrayList<Agendamento> agendamentos) {
         for (int i = 1; i < agendamentos.size(); i++) {
-            Agendamento atual = agendamentos.get(i);
-            int j = i - 1;
-
-            while (j >= 0 && agendamentos.get(j).getInicio()
-                    .isAfter(atual.getInicio())) {
-                agendamentos.set(j + 1, agendamentos.get(j));
-                j--;
+            for (int j = 0; j < agendamentos.size() - 1 - i; j++) {
+                Agendamento atual = agendamentos.get(j);
+                Agendamento proximo = agendamentos.get(j + 1);
+                if (atual.getInicio().isAfter(proximo.getInicio())) {
+                    agendamentos.set(j, proximo);
+                    agendamentos.set(j + 1, atual);
+                }
             }
-
-            agendamentos.set(j + 1, atual);
         }
     }
 
     private void ordenarRetornosPorInicio(ArrayList<Retorno> retornos) {
         for (int i = 1; i < retornos.size(); i++) {
-            Retorno atual = retornos.get(i);
-            int j = i - 1;
-
-            while (j >= 0 && retornos.get(j).getInicio()
-                    .isAfter(atual.getInicio())) {
-                retornos.set(j + 1, retornos.get(j));
-                j--;
+            for (int j = 0; j < retornos.size() - 1 - i; j++) {
+                Retorno atual = retornos.get(j);
+                Retorno proximo = retornos.get(j + 1);
+                if (atual.getInicio().isAfter(proximo.getInicio())) {
+                    retornos.set(j, proximo);
+                    retornos.set(j + 1, atual);
+                }
             }
-
-            retornos.set(j + 1, atual);
         }
     }
 
     private void ordenarResumosPorQuantidade(
             ArrayList<ResumoProcedimento> resumos) {
-        for (int i = 1; i < resumos.size(); i++) {
-            ResumoProcedimento atual = resumos.get(i);
-            int j = i - 1;
-
-            while (j >= 0 && resumos.get(j).getQuantidade()
-                    < atual.getQuantidade()) {
-                resumos.set(j + 1, resumos.get(j));
-                j--;
+        for (int i = 0; i < resumos.size(); i++) {
+            for (int j = 0; j < resumos.size() - 1 - i; j++) {
+                ResumoProcedimento atual = resumos.get(j);
+                ResumoProcedimento proximo = resumos.get(j + 1);
+                if (atual.getQuantidade() < proximo.getQuantidade()) {
+                    resumos.set(j, proximo);
+                    resumos.set(j + 1, atual);
+                }
             }
-
-            resumos.set(j + 1, atual);
         }
     }
 }

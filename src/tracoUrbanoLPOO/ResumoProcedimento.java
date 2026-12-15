@@ -1,6 +1,6 @@
 package tracoUrbanoLPOO;
 
-public class ResumoProcedimento {
+public class ResumoProcedimento implements Comparable<ResumoProcedimento> {
     private Procedimento procedimento;
     private int quantidade;
     private double valorTotal;
@@ -38,5 +38,10 @@ public class ResumoProcedimento {
 
     public double getValorTotal() {
         return valorTotal;
+    }
+    
+    @Override
+    public int compareTo(ResumoProcedimento outro) {
+        return this.procedimento.getNome().compareTo(outro.procedimento.getNome());
     }
 }
