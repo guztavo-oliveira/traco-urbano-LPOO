@@ -8,15 +8,12 @@ public class ItemSessao {
     private int quantidade;
     private double valorUnitario;
 
-    public ItemSessao(Procedimento procedimento, int quantidade,
-            double valorUnitario) {
+    public ItemSessao(Procedimento procedimento, int quantidade, double valorUnitario) {
         this(UUID.randomUUID().toString(), procedimento, quantidade, valorUnitario);
     }
 
-    public ItemSessao(String id, Procedimento procedimento, int quantidade,
-            double valorUnitario) {
-        if (id == null || id.isBlank() || procedimento == null || quantidade <= 0
-                || valorUnitario < 0) {
+    public ItemSessao(String id, Procedimento procedimento, int quantidade, double valorUnitario) {
+        if (id == null || id.isBlank() || procedimento == null || quantidade <= 0 || valorUnitario < 0) {
             throw new IllegalArgumentException("Dados do item da sessão inválidos.");
         }
 
@@ -40,14 +37,13 @@ public class ItemSessao {
 
     public double getValorUnitario() {
         return valorUnitario;
-    }
+    } //TODO remover
 
     public double getSubtotal() {
         return quantidade * valorUnitario;
     }
 
     public String gerarLinhaArquivo(String sessaoId) {
-        return id + ";" + sessaoId + ";" + procedimento.getId() + ";"
-                + quantidade + ";" + valorUnitario;
+        return id + ";" + sessaoId + ";" + procedimento.getId() + ";" + quantidade + ";" + valorUnitario;
     }
 }

@@ -10,8 +10,7 @@ public abstract class Procedimento {
 	
 	public Procedimento(String id, String nome, double valorBase, Duration duracaoEstimada) {
 		if (id == null || id.isBlank() || nome == null || nome.isBlank()
-				|| valorBase < 0 || duracaoEstimada == null
-				|| duracaoEstimada.isNegative() || duracaoEstimada.isZero()) {
+			|| valorBase < 0 || duracaoEstimada == null || duracaoEstimada.isNegative() || duracaoEstimada.isZero()) {
 			throw new IllegalArgumentException("Dados do procedimento inválidos.");
 		}
 
@@ -33,19 +32,11 @@ public abstract class Procedimento {
 		return nome;
 	}
 
-	public void setNome(String nome) {
-		if (nome == null || nome.isBlank()) {
-			throw new IllegalArgumentException("O nome do procedimento é obrigatório.");
-		}
-
-		this.nome = nome;
-	}
-
 	public double getValorBase() {
 		return valorBase;
 	}
 
-	public void setValorBase(double valorBase) {
+	public void setValorBase(double valorBase) { //TODO remover
 		if (valorBase < 0) {
 			throw new IllegalArgumentException("O valor base não pode ser negativo.");
 		}
@@ -57,7 +48,7 @@ public abstract class Procedimento {
 		return duracaoEstimada;
 	}
 
-	public void setDuracaoEstimada(Duration duracaoEstimada) {
+	public void setDuracaoEstimada(Duration duracaoEstimada) {//TODO remover
 		if (duracaoEstimada == null || duracaoEstimada.isNegative()
 				|| duracaoEstimada.isZero()) {
 			throw new IllegalArgumentException("A duração estimada deve ser positiva.");
@@ -67,9 +58,7 @@ public abstract class Procedimento {
 	}
 
 	public String gerarLinhaArquivo() {
-		return id + ";" + getTipo() + ";" + nome + ";" + valorBase + ";"
-				+ duracaoEstimada.toMinutes() + ";" + calcularValor() + ";"
-				+ getDiasParaRetorno();
+		return id + ";" + getTipo() + ";" + nome + ";" + valorBase + ";"+  duracaoEstimada.toMinutes() + ";" + calcularValor() + ";" + getDiasParaRetorno();
 	}
 
 	public abstract double calcularValor();

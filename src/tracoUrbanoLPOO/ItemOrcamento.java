@@ -8,15 +8,12 @@ public class ItemOrcamento {
     private int quantidade;
     private double valorUnitario;
 
-    public ItemOrcamento(Procedimento procedimento, int quantidade,
-            double valorUnitario) {
+    public ItemOrcamento(Procedimento procedimento, int quantidade, double valorUnitario) {
         this(UUID.randomUUID().toString(), procedimento, quantidade, valorUnitario);
     }
 
-    public ItemOrcamento(String id, Procedimento procedimento, int quantidade,
-            double valorUnitario) {
-        if (id == null || id.isBlank() || procedimento == null || quantidade <= 0
-                || valorUnitario < 0) {
+    public ItemOrcamento(String id, Procedimento procedimento, int quantidade, double valorUnitario) {
+        if (id == null || id.isBlank() || procedimento == null || quantidade <= 0 || valorUnitario < 0) {
             throw new IllegalArgumentException("Dados do item do orçamento inválidos.");
         }
 
@@ -47,7 +44,6 @@ public class ItemOrcamento {
     }
 
     public String gerarLinhaArquivo(String orcamentoId) {
-        return id + ";" + orcamentoId + ";" + procedimento.getId() + ";"
-                + quantidade + ";" + valorUnitario;
+        return id + ";" + orcamentoId + ";" + procedimento.getId() + ";" + quantidade + ";" + valorUnitario;
     }
 }

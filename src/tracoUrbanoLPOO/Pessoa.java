@@ -17,21 +17,15 @@ public abstract class Pessoa {
         }
 
         if (!cpfValido(cpf)) {
-            throw new IllegalArgumentException(
-                    "CPF inválido. Informe exatamente 11 números, "
-                    + "sem pontos ou traços.");
+            throw new IllegalArgumentException("CPF inválido. Informe exatamente 11 números, sem pontos ou traços.");
         }
 
         if (!telefoneValido(telefone)) {
-            throw new IllegalArgumentException(
-                    "Telefone inválido. Informe de 10 a 11 números com DDD, "
-                    + "sem pontuação.");
+            throw new IllegalArgumentException("Telefone inválido. Informe de 10 a 11 números com DDD, sem pontuação.");
         }
 
         if (!emailValido(email)) {
-            throw new IllegalArgumentException(
-                    "E-mail inválido. Informe um endereço com '@' "
-                    + "e sem espaços.");
+            throw new IllegalArgumentException("E-mail inválido. Informe um endereço com '@' e sem espaços.");
         }
 
         this.id = id;
@@ -91,14 +85,6 @@ public abstract class Pessoa {
         return nome;
     }
 
-    public void setNome(String nome) {
-        if (nome == null || nome.isBlank()) {
-            throw new IllegalArgumentException("O nome é obrigatório.");
-        }
-
-        this.nome = nome;
-    }
-
     public String getCpf() {
         return cpf;
     }
@@ -107,28 +93,8 @@ public abstract class Pessoa {
         return telefone;
     }
 
-    public void setTelefone(String telefone) {
-        if (!telefoneValido(telefone)) {
-            throw new IllegalArgumentException(
-                    "Telefone inválido. Informe de 10 a 11 números com DDD, "
-                    + "sem pontuação.");
-        }
-
-        this.telefone = telefone;
-    }
-
     public String getEmail() {
         return email;
-    }
-
-    public void setEmail(String email) {
-        if (!emailValido(email)) {
-            throw new IllegalArgumentException(
-                    "E-mail inválido. Informe um endereço com '@' "
-                    + "e sem espaços.");
-        }
-
-        this.email = email;
     }
 
     public abstract String getPapel();

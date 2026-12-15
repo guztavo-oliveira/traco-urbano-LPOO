@@ -17,8 +17,7 @@ public class ResumoProcedimento {
 
     public void adicionar(int quantidade, double valor) {
         if (quantidade <= 0) {
-            throw new IllegalArgumentException(
-                    "A quantidade deve ser maior que zero.");
+            throw new IllegalArgumentException("A quantidade deve ser maior que zero.");
         }
 
         if (valor < 0) {

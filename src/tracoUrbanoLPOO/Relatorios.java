@@ -42,8 +42,7 @@ public class Relatorios {
         }
 
         for (Sessao sessao : estudio.getSessoes()) {
-            Profissional profissional
-                    = sessao.getAgendamento().getProfissional();
+            Profissional profissional = sessao.getAgendamento().getProfissional();
 
             if (profissional.getId().equals(profissionalId)) {
                 sessoes.add(sessao);
@@ -54,8 +53,7 @@ public class Relatorios {
         return sessoes;
     }
 
-    public ArrayList<Agendavel> agendaDoProfissional(String profissionalId,
-            LocalDate data) {
+    public ArrayList<Agendavel> agendaDoProfissional(String profissionalId, LocalDate data) {
         ArrayList<Agendavel> agenda = new ArrayList<>();
 
         if (profissionalId == null || data == null) {
@@ -63,12 +61,9 @@ public class Relatorios {
         }
 
         for (Agendamento agendamento : estudio.getAgendamentos()) {
-            boolean mesmoProfissional = agendamento.getProfissional().getId()
-                    .equals(profissionalId);
-            boolean mesmoDia = agendamento.getInicio().toLocalDate()
-                    .equals(data);
-            boolean cancelado
-                    = agendamento.getStatus() == StatusAgendamento.CANCELADO;
+            boolean mesmoProfissional = agendamento.getProfissional().getId().equals(profissionalId);
+            boolean mesmoDia = agendamento.getInicio().toLocalDate().equals(data);
+            boolean cancelado = agendamento.getStatus() == StatusAgendamento.CANCELADO;
 
             if (mesmoProfissional && mesmoDia && !cancelado) {
                 agenda.add(agendamento);
@@ -76,13 +71,10 @@ public class Relatorios {
         }
 
         for (Retorno retorno : estudio.getRetornos()) {
-            Profissional profissional = retorno.getSessao().getAgendamento()
-                    .getProfissional();
-            boolean mesmoProfissional = profissional.getId()
-                    .equals(profissionalId);
+            Profissional profissional = retorno.getSessao().getAgendamento().getProfissional();
+            boolean mesmoProfissional = profissional.getId().equals(profissionalId);
             boolean mesmoDia = retorno.getInicio().toLocalDate().equals(data);
-            boolean cancelado
-                    = retorno.getStatus() == StatusAgendamento.CANCELADO;
+            boolean cancelado = retorno.getStatus() == StatusAgendamento.CANCELADO;
 
             if (mesmoProfissional && mesmoDia && !cancelado) {
                 agenda.add(retorno);
@@ -98,8 +90,7 @@ public class Relatorios {
         LocalDateTime agora = LocalDateTime.now();
 
         for (Agendamento agendamento : estudio.getAgendamentos()) {
-            boolean agendado
-                    = agendamento.getStatus() == StatusAgendamento.AGENDADO;
+            boolean agendado = agendamento.getStatus() == StatusAgendamento.AGENDADO;
             boolean futuro = !agendamento.getInicio().isBefore(agora);
 
             if (agendado && futuro) {
@@ -151,8 +142,7 @@ public class Relatorios {
         for (Sessao sessao : estudio.getSessoes()) {
             for (ItemSessao item : sessao.getItens()) {
                 Procedimento procedimento = item.getProcedimento();
-                ResumoProcedimento resumo = buscarResumo(resumos,
-                        procedimento.getId());
+                ResumoProcedimento resumo = buscarResumo(resumos, procedimento.getId());
 
                 if (resumo == null) {
                     resumo = new ResumoProcedimento(procedimento);
@@ -209,8 +199,7 @@ public class Relatorios {
         return vencidos;
     }
 
-    private ResumoProcedimento buscarResumo(
-            ArrayList<ResumoProcedimento> resumos, String procedimentoId) {
+    private ResumoProcedimento buscarResumo(ArrayList<ResumoProcedimento> resumos, String procedimentoId) {
         for (ResumoProcedimento resumo : resumos) {
             if (resumo.getProcedimento().getId().equals(procedimentoId)) {
                 return resumo;

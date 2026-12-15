@@ -13,19 +13,14 @@ public class Orcamento {
     private StatusOrcamento status;
     private ArrayList<ItemOrcamento> itens;
 
-    public Orcamento(Cliente cliente, LocalDate criadoEm, LocalDate validade,
-            double descontoPercentual) {
-        this(UUID.randomUUID().toString(), cliente, criadoEm, validade,
-                descontoPercentual, StatusOrcamento.PENDENTE);
+    public Orcamento(Cliente cliente, LocalDate criadoEm, LocalDate validade, double descontoPercentual) {
+        this(UUID.randomUUID().toString(), cliente, criadoEm, validade, descontoPercentual, StatusOrcamento.PENDENTE);
     }
 
-    public Orcamento(String id, Cliente cliente, LocalDate criadoEm,
-            LocalDate validade, double descontoPercentual,
-            StatusOrcamento status) {
+    public Orcamento(String id, Cliente cliente, LocalDate criadoEm, LocalDate validade, double descontoPercentual, StatusOrcamento status) {
         if (id == null || id.isBlank() || cliente == null || criadoEm == null
-                || validade == null || validade.isBefore(criadoEm)
-                || descontoPercentual < 0 || descontoPercentual > 100
-                || status == null) {
+            || validade == null || validade.isBefore(criadoEm) || descontoPercentual < 0 || descontoPercentual > 100
+            || status == null) {
             throw new IllegalArgumentException("Dados do orçamento inválidos.");
         }
 
@@ -59,7 +54,6 @@ public class Orcamento {
     }
 
     public StatusOrcamento getStatus() {
-        atualizarStatusVencido();
         return status;
     }
 
@@ -67,6 +61,8 @@ public class Orcamento {
         if (item == null) {
             throw new IllegalArgumentException("O item do orçamento é obrigatório.");
         }
+
+        verificarVencimento();
 
         if (status != StatusOrcamento.PENDENTE) {
             throw new IllegalStateException("Só é possível alterar um orçamento pendente.");
@@ -99,7 +95,7 @@ public class Orcamento {
     }
 
     public void aprovar() {
-        atualizarStatusVencido();
+        verificarVencimento();
 
         if (status != StatusOrcamento.PENDENTE) {
             throw new IllegalStateException("Somente orçamentos pendentes podem ser aprovados.");
@@ -109,7 +105,7 @@ public class Orcamento {
     }
 
     public void recusar() {
-        atualizarStatusVencido();
+        verificarVencimento();
 
         if (status != StatusOrcamento.PENDENTE) {
             throw new IllegalStateException("Somente orçamentos pendentes podem ser recusados.");
@@ -118,20 +114,13 @@ public class Orcamento {
         status = StatusOrcamento.RECUSADO;
     }
 
-    public boolean isVencido() {
-        atualizarStatusVencido();
-        return status == StatusOrcamento.VENCIDO;
-    }
-
-    private void atualizarStatusVencido() {
-        if (status == StatusOrcamento.PENDENTE
-                && LocalDate.now().isAfter(validade)) {
+    public void verificarVencimento() {
+        if (status == StatusOrcamento.PENDENTE && LocalDate.now().isAfter(validade)) {
             status = StatusOrcamento.VENCIDO;
         }
     }
 
     public String gerarLinhaArquivo() {
-        return id + ";" + cliente.getId() + ";" + criadoEm + ";" + validade
-                + ";" + descontoPercentual + ";" + getStatus().name();
+        return id + ";" + cliente.getId() + ";" + criadoEm + ";" + validade + ";" + descontoPercentual + ";" + getStatus().name();
     }
 }

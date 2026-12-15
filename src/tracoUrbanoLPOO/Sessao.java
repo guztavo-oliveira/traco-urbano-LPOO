@@ -14,17 +14,13 @@ public class Sessao {
     private String observacoes;
     private ArrayList<ItemSessao> itens;
 
-    public Sessao(Agendamento agendamento, LocalDateTime realizadoEm,
-            double valorMateriais, double descontoPercentual, String observacoes) {
-        this(UUID.randomUUID().toString(), agendamento, realizadoEm,
-                valorMateriais, descontoPercentual, observacoes);
+    public Sessao(Agendamento agendamento, LocalDateTime realizadoEm, double valorMateriais, double descontoPercentual, String observacoes) {
+        this(UUID.randomUUID().toString(), agendamento, realizadoEm, valorMateriais, descontoPercentual, observacoes);
     }
 
-    public Sessao(String id, Agendamento agendamento, LocalDateTime realizadoEm,
-            double valorMateriais, double descontoPercentual, String observacoes) {
+    public Sessao(String id, Agendamento agendamento, LocalDateTime realizadoEm, double valorMateriais, double descontoPercentual, String observacoes) {
         if (id == null || id.isBlank() || agendamento == null || realizadoEm == null
-                || valorMateriais < 0 || descontoPercentual < 0
-                || descontoPercentual > 100) {
+            || valorMateriais < 0 || descontoPercentual < 0 || descontoPercentual > 100) {
             throw new IllegalArgumentException("Dados da sessão inválidos.");
         }
 
@@ -111,7 +107,6 @@ public class Sessao {
     }
 
     public String gerarLinhaArquivo() {
-        return id + ";" + agendamento.getId() + ";" + realizadoEm + ";"
-                + valorMateriais + ";" + descontoPercentual + ";" + observacoes;
+        return id + ";" + agendamento.getId() + ";" + realizadoEm + ";" + valorMateriais + ";" + descontoPercentual + ";" + observacoes;
     }
 }

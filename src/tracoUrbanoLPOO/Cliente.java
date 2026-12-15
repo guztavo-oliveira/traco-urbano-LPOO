@@ -2,6 +2,7 @@ package tracoUrbanoLPOO;
 
 import java.time.LocalDate;
 import java.time.Period;
+import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 public class Cliente extends Pessoa {
@@ -11,12 +12,12 @@ public class Cliente extends Pessoa {
         this(UUID.randomUUID().toString(), nome, cpf, telefone, email, dataNascimento);
     }
 
-    public Cliente(String id, String nome, String cpf, String telefone,
-            String email, LocalDate dataNascimento) {
+    public Cliente(String id, String nome, String cpf, String telefone, String email, LocalDate dataNascimento) {
         super(id, nome, cpf, telefone, email);
         if (dataNascimento == null || dataNascimento.isAfter(LocalDate.now())) {
             throw new IllegalArgumentException("Data de nascimento inválida.");
         }
+
         this.dataNascimento = dataNascimento;
     }
 
@@ -26,7 +27,7 @@ public class Cliente extends Pessoa {
 
     public int getIdade() {
         return Period.between(dataNascimento, LocalDate.now()).getYears();
-    }
+    } //TODO remover
 
     @Override
     public String getPapel() {

@@ -8,15 +8,13 @@ public class Profissional extends Pessoa {
     private Agenda agenda;
 
     public Profissional(String nome, String cpf, String telefone, String email, String especialidade, double percentualComissao) {
-        this(UUID.randomUUID().toString(), nome, cpf, telefone, email,
-                especialidade, percentualComissao);
+        this(UUID.randomUUID().toString(), nome, cpf, telefone, email, especialidade, percentualComissao);
     }
 
-    public Profissional(String id, String nome, String cpf, String telefone,
-            String email, String especialidade, double percentualComissao) {
+    public Profissional(String id, String nome, String cpf, String telefone, String email, String especialidade, double percentualComissao) {
         super(id, nome, cpf, telefone, email);
         if (especialidade == null || especialidade.isBlank()
-                || percentualComissao < 0 || percentualComissao > 100) {
+            || percentualComissao < 0 || percentualComissao > 100) {
             throw new IllegalArgumentException("Dados do profissional inválidos.");
         }
 
@@ -60,7 +58,7 @@ public class Profissional extends Pessoa {
         System.out.println("CPF: " + getCpf());
         System.out.println("Telefone: " + getTelefone());
         System.out.println("Email: " + getEmail());
-        System.out.println("Profissão: " + especialidade);
+        System.out.println("Especialidade: " + especialidade);
     }
     
 }
