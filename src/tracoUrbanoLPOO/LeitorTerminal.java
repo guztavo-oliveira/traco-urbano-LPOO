@@ -28,8 +28,7 @@ public class LeitorTerminal {
             }
 
             try {
-                int valor = Integer.parseInt(entrada);
-                return valor;
+                return Integer.parseInt(entrada);
             } catch (NumberFormatException e) {
                 System.out.println("Informe um número inteiro válido!");
             }
@@ -46,8 +45,7 @@ public class LeitorTerminal {
             }
 
             try {
-                double valor = Double.parseDouble(entrada);
-                return valor;
+                return Double.parseDouble(entrada);
             } catch (NumberFormatException e) {
                 System.out.println("Informe um valor numérico válido!");
             }
@@ -68,8 +66,7 @@ public class LeitorTerminal {
             }
 
             try {
-                double valor = Double.parseDouble(entrada);
-                return valor;
+                return Double.parseDouble(entrada);
             } catch (NumberFormatException e) {
                 System.out.println("Informe um valor numérico válido!");
             }
@@ -122,8 +119,7 @@ public class LeitorTerminal {
                 return entrada;
             }
 
-            System.out.println("CPF inválido. Informe exatamente 11 números, "
-                    + "sem pontos ou traços.");
+            System.out.println("CPF inválido. Informe exatamente 11 números, sem pontos ou traços.");
         }
     }
 
@@ -140,8 +136,7 @@ public class LeitorTerminal {
                 return entrada;
             }
 
-            System.out.println("E-mail inválido. Informe um endereço com '@' "
-                    + "e sem espaços.");
+            System.out.println("E-mail inválido. Informe um endereço com '@' e sem espaços.");
         }
     }
 
@@ -172,8 +167,7 @@ public class LeitorTerminal {
             }
 
             try {
-                LocalDate data = LocalDate.parse(entrada, formatoData);
-                return data;
+                return LocalDate.parse(entrada, formatoData);
             } catch (DateTimeParseException e) {
                 System.out.println("Data inválida! Use o formato dd/MM/yyyy.");
             }
@@ -190,8 +184,7 @@ public class LeitorTerminal {
             }
 
             try {
-                LocalDateTime dataHora = LocalDateTime.parse(entrada, formatoDataHora);
-                return dataHora;
+                return LocalDateTime.parse(entrada, formatoDataHora);
             } catch (DateTimeParseException e) {
                 System.out.println("Formato inválido! Use dd/MM/yyyy HH:mm.");
             }

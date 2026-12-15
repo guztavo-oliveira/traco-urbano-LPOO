@@ -14,15 +14,15 @@ public class Agendamento implements Agendavel {
     private Profissional profissional;
 
     public Agendamento(Cliente cliente, Profissional profissional, LocalDateTime inicio, Duration duracao, double valorCombinado, StatusAgendamento status) {
-        this(UUID.randomUUID().toString(), cliente, profissional, inicio, duracao,
-                valorCombinado, status);
+        this(UUID.randomUUID().toString(), cliente, profissional, inicio, duracao, valorCombinado, status);
     }
 
-    public Agendamento(String id, Cliente cliente, Profissional profissional,
-            LocalDateTime inicio, Duration duracao, double valorCombinado,
-            StatusAgendamento status) {
-        validarDados(id, cliente, profissional, inicio, duracao,
-                valorCombinado, status);
+    public Agendamento(String id, Cliente cliente, Profissional profissional, LocalDateTime inicio, Duration duracao, double valorCombinado, StatusAgendamento status) {
+        if (id == null || id.isBlank() || cliente == null || profissional == null
+            || inicio == null || duracao == null || duracao.isZero() || duracao.isNegative()
+            || valorCombinado < 0 || status == null) {
+                throw new IllegalArgumentException("Dados do agendamento inválidos.");}
+
         this.id = id;
         this.cliente = cliente;
         this.profissional = profissional;
@@ -30,17 +30,6 @@ public class Agendamento implements Agendavel {
         this.duracao = duracao;
         this.valorCombinado = valorCombinado;
         this.status = status;
-    }
-
-    private void validarDados(String id, Cliente cliente,
-            Profissional profissional, LocalDateTime inicio, Duration duracao,
-            double valorCombinado, StatusAgendamento status) {
-        if (id == null || id.isBlank() || cliente == null || profissional == null
-                || inicio == null || duracao == null
-                || duracao.isZero() || duracao.isNegative()
-                || valorCombinado < 0 || status == null) {
-            throw new IllegalArgumentException("Dados do agendamento inválidos.");
-        }
     }
 
     public String getId() {
@@ -59,12 +48,12 @@ public class Agendamento implements Agendavel {
         return inicio.plus(duracao);
     }
 
-    public boolean conflitaCom(Agendavel outroAgendavel) {
+    public boolean conflitaCom(Agendavel outroAgendavel) {//TODO remover
         return inicio.isBefore(outroAgendavel.getInicio().plus(outroAgendavel.getDuracao()))
                 && getFim().isAfter(outroAgendavel.getInicio());
     }
 
-    public Duration getTempoRestante() {
+    public Duration getTempoRestante() {//TODO remover
         Duration restante = Duration.between(LocalDateTime.now(), inicio);
 
         if (restante.isNegative()) {
@@ -102,8 +91,7 @@ public class Agendamento implements Agendavel {
         String idCliente = cliente == null ? "" : cliente.getId();
         String idProfissional = profissional == null ? "" : profissional.getId();
 
-        return id + ";" + idCliente + ";" + idProfissional + ";"
-                + inicio + ";" + duracao + ";" + valorCombinado + ";" + status.name();
+        return id + ";" + idCliente + ";" + idProfissional + ";" + inicio + ";" + duracao + ";" + valorCombinado + ";" + status.name();
     }
 
     @Override

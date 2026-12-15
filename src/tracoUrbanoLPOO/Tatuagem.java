@@ -7,20 +7,11 @@ public class Tatuagem extends Procedimento {
     private double tamanhoCm;
     private boolean colorida;
 
-    public Tatuagem(String nome, double valorBase, Duration duracaoEstimada,
-            boolean colorida) {
-        this(UUID.randomUUID().toString(), nome, valorBase, duracaoEstimada, 0,
-                colorida);
+    public Tatuagem(String nome, double valorBase, Duration duracaoEstimada, double tamanhoCm, boolean colorida) {
+        this(UUID.randomUUID().toString(), nome, valorBase, duracaoEstimada, tamanhoCm, colorida);
     }
 
-    public Tatuagem(String nome, double valorBase, Duration duracaoEstimada,
-            double tamanhoCm, boolean colorida) {
-        this(UUID.randomUUID().toString(), nome, valorBase, duracaoEstimada,
-                tamanhoCm, colorida);
-    }
-
-    public Tatuagem(String id, String nome, double valorBase,
-            Duration duracaoEstimada, double tamanhoCm, boolean colorida) {
+    public Tatuagem(String id, String nome, double valorBase, Duration duracaoEstimada, double tamanhoCm, boolean colorida) {
         super(id, nome, valorBase, duracaoEstimada);
         if (tamanhoCm < 0) {
             throw new IllegalArgumentException("O tamanho não pode ser negativo.");
@@ -32,11 +23,11 @@ public class Tatuagem extends Procedimento {
 
     public double getTamanhoCm() {
         return tamanhoCm;
-    }
+    } //TODO remover
 
     public boolean isColorida() {
         return colorida;
-    }
+    } //TODO remover
 
     @Override
     public double calcularValor() {

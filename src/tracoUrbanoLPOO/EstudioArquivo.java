@@ -12,31 +12,17 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 
 public class EstudioArquivo {
-    private String cabecalhoClientes
-            = "ID;Nome;CPF;Telefone;Email;Data de Nascimento";
-    private String cabecalhoProfissionais
-            = "ID;Nome;CPF;Telefone;Email;Especialidade;Percentual de Comissão";
-    private String cabecalhoTatuagens
-            = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;"
-            + "Dias para Retorno;Tamanho (cm);Colorida";
-    private String cabecalhoPiercings
-            = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;"
-            + "Dias para Retorno;Valor da Joia";
-    private String cabecalhoRetoques
-            = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;"
-            + "Dias para Retorno;Descrição";
-    private String cabecalhoAgendamentos
-            = "ID;Cliente ID;Profissional ID;Início;Duração;Valor Combinado;Status";
-    private String cabecalhoSessoes
-            = "ID;Agendamento ID;Realizado Em;Valor Materiais;Desconto;Observações";
-    private String cabecalhoItensSessao
-            = "ID;Sessão ID;Procedimento ID;Quantidade;Valor Unitário";
-    private String cabecalhoOrcamentos
-            = "ID;Cliente ID;Criado Em;Validade;Desconto;Status";
-    private String cabecalhoItensOrcamento
-            = "ID;Orçamento ID;Procedimento ID;Quantidade;Valor Unitário";
-    private String cabecalhoRetornos
-            = "ID;Sessão ID;Início;Duração;Status";
+    private String cabecalhoClientes = "ID;Nome;CPF;Telefone;Email;Data de Nascimento";
+    private String cabecalhoProfissionais = "ID;Nome;CPF;Telefone;Email;Especialidade;Percentual de Comissão";
+    private String cabecalhoTatuagens = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;Dias para Retorno;Tamanho (cm);Colorida";
+    private String cabecalhoPiercings = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;Dias para Retorno;Valor da Joia";
+    private String cabecalhoRetoques = "ID;Tipo;Nome;Valor Base;Duração Estimada;Valor Calculado;Dias para Retorno;Descrição";
+    private String cabecalhoAgendamentos = "ID;Cliente ID;Profissional ID;Início;Duração;Valor Combinado;Status";
+    private String cabecalhoSessoes = "ID;Agendamento ID;Realizado Em;Valor Materiais;Desconto;Observações";
+    private String cabecalhoItensSessao = "ID;Sessão ID;Procedimento ID;Quantidade;Valor Unitário";
+    private String cabecalhoOrcamentos = "ID;Cliente ID;Criado Em;Validade;Desconto;Status";
+    private String cabecalhoItensOrcamento = "ID;Orçamento ID;Procedimento ID;Quantidade;Valor Unitário";
+    private String cabecalhoRetornos = "ID;Sessão ID;Início;Duração;Status";
 
     private Path caminhoClientesCsv;
     private Path caminhoProfissionaisCsv;
@@ -64,20 +50,15 @@ public class EstudioArquivo {
         caminhoRetornosCsv = Path.of("dados", "retornos.csv");
 
         criarArquivoCsvSeNecessario(caminhoClientesCsv, cabecalhoClientes);
-        criarArquivoCsvSeNecessario(
-                caminhoProfissionaisCsv, cabecalhoProfissionais);
+        criarArquivoCsvSeNecessario(caminhoProfissionaisCsv, cabecalhoProfissionais);
         criarArquivoCsvSeNecessario(caminhoTatuagemCsv, cabecalhoTatuagens);
         criarArquivoCsvSeNecessario(caminhoPiercingCsv, cabecalhoPiercings);
         criarArquivoCsvSeNecessario(caminhoRetoqueCsv, cabecalhoRetoques);
-        criarArquivoCsvSeNecessario(
-                caminhoAgendamentosCsv, cabecalhoAgendamentos);
+        criarArquivoCsvSeNecessario(caminhoAgendamentosCsv, cabecalhoAgendamentos);
         criarArquivoCsvSeNecessario(caminhoSessoesCsv, cabecalhoSessoes);
-        criarArquivoCsvSeNecessario(
-                caminhoItensSessaoCsv, cabecalhoItensSessao);
-        criarArquivoCsvSeNecessario(
-                caminhoOrcamentosCsv, cabecalhoOrcamentos);
-        criarArquivoCsvSeNecessario(
-                caminhoItensOrcamentoCsv, cabecalhoItensOrcamento);
+        criarArquivoCsvSeNecessario(caminhoItensSessaoCsv, cabecalhoItensSessao);
+        criarArquivoCsvSeNecessario(caminhoOrcamentosCsv, cabecalhoOrcamentos);
+        criarArquivoCsvSeNecessario(caminhoItensOrcamentoCsv, cabecalhoItensOrcamento);
         criarArquivoCsvSeNecessario(caminhoRetornosCsv, cabecalhoRetornos);
     }
 
@@ -125,49 +106,38 @@ public class EstudioArquivo {
     }
 
     public void salvarProfissional(Profissional profissional) {
-        anexarLinhaCsv(
-                caminhoProfissionaisCsv, profissional.gerarLinhaArquivo());
+        anexarLinhaCsv(caminhoProfissionaisCsv, profissional.gerarLinhaArquivo());
     }
 
     public void salvarProcedimento(Procedimento procedimento) {
         if (procedimento instanceof Tatuagem) {
-            anexarLinhaCsv(
-                    caminhoTatuagemCsv, procedimento.gerarLinhaArquivo());
+            anexarLinhaCsv(caminhoTatuagemCsv, procedimento.gerarLinhaArquivo());
         } else if (procedimento instanceof Piercing) {
-            anexarLinhaCsv(
-                    caminhoPiercingCsv, procedimento.gerarLinhaArquivo());
+            anexarLinhaCsv(caminhoPiercingCsv, procedimento.gerarLinhaArquivo());
         } else if (procedimento instanceof Retoque) {
-            anexarLinhaCsv(
-                    caminhoRetoqueCsv, procedimento.gerarLinhaArquivo());
+            anexarLinhaCsv(caminhoRetoqueCsv, procedimento.gerarLinhaArquivo());
         } else {
-            System.out.println("Tipo de procedimento sem arquivo CSV configurado: "
-                    + procedimento.getTipo());
+            System.out.println("Tipo de procedimento sem arquivo CSV configurado: " + procedimento.getTipo());
         }
     }
 
     public void salvarAgendamento(Agendamento agendamento) {
-        anexarLinhaCsv(
-                caminhoAgendamentosCsv, agendamento.gerarLinhaArquivo());
+        anexarLinhaCsv(caminhoAgendamentosCsv, agendamento.gerarLinhaArquivo());
     }
 
     public void salvarSessao(Sessao sessao) {
         anexarLinhaCsv(caminhoSessoesCsv, sessao.gerarLinhaArquivo());
 
         for (ItemSessao item : sessao.getItens()) {
-            anexarLinhaCsv(
-                    caminhoItensSessaoCsv,
-                    item.gerarLinhaArquivo(sessao.getId()));
+            anexarLinhaCsv(caminhoItensSessaoCsv, item.gerarLinhaArquivo(sessao.getId()));
         }
     }
 
     public void salvarOrcamento(Orcamento orcamento) {
-        anexarLinhaCsv(
-                caminhoOrcamentosCsv, orcamento.gerarLinhaArquivo());
+        anexarLinhaCsv(caminhoOrcamentosCsv, orcamento.gerarLinhaArquivo());
 
         for (ItemOrcamento item : orcamento.getItens()) {
-            anexarLinhaCsv(
-                    caminhoItensOrcamentoCsv,
-                    item.gerarLinhaArquivo(orcamento.getId()));
+            anexarLinhaCsv(caminhoItensOrcamentoCsv, item.gerarLinhaArquivo(orcamento.getId()));
         }
     }
 
@@ -215,8 +185,7 @@ public class EstudioArquivo {
         escreverCsv(caminhoClientesCsv, cabecalhoClientes, linhas);
     }
 
-    private void reescreverProfissionais(
-            ArrayList<Profissional> profissionais) {
+    private void reescreverProfissionais(ArrayList<Profissional> profissionais) {
         ArrayList<String> linhas = new ArrayList<>();
 
         for (Profissional profissional : profissionais) {
@@ -226,8 +195,7 @@ public class EstudioArquivo {
         escreverCsv(caminhoProfissionaisCsv, cabecalhoProfissionais, linhas);
     }
 
-    private void reescreverProcedimentos(
-            ArrayList<Procedimento> procedimentos) {
+    private void reescreverProcedimentos(ArrayList<Procedimento> procedimentos) {
         ArrayList<String> tatuagens = new ArrayList<>();
         ArrayList<String> piercings = new ArrayList<>();
         ArrayList<String> retoques = new ArrayList<>();
@@ -272,10 +240,7 @@ public class EstudioArquivo {
             }
         }
 
-        escreverCsv(
-                caminhoItensOrcamentoCsv,
-                cabecalhoItensOrcamento,
-                linhas);
+        escreverCsv( caminhoItensOrcamentoCsv, cabecalhoItensOrcamento,linhas);
     }
 
     private void carregarClientes(ArrayList<Cliente> clientes) {
@@ -291,14 +256,11 @@ public class EstudioArquivo {
                 }
 
                 if (buscarClientePorId(clientes, partes[0]) != null) {
-                    System.out.println(
-                            "Cliente duplicado em clientes.csv: " + linha);
+                    System.out.println("Cliente duplicado em clientes.csv: " + linha);
                     continue;
                 }
 
-                Cliente cliente = new Cliente(
-                        partes[0], partes[1], partes[2], partes[3], partes[4],
-                        LocalDate.parse(partes[5]));
+                Cliente cliente = new Cliente(partes[0], partes[1], partes[2], partes[3], partes[4],LocalDate.parse(partes[5]));
                 clientes.add(cliente);
             } catch (DateTimeParseException | IllegalArgumentException e) {
                 System.out.println("Dados inválidos em clientes.csv: " + linha);
@@ -314,22 +276,17 @@ public class EstudioArquivo {
 
             try {
                 if (partes.length != 7) {
-                    System.out.println(
-                            "Linha inválida em profissionais.csv: " + linha);
+                    System.out.println("Linha inválida em profissionais.csv: " + linha);
                     continue;
                 }
 
                 if (buscarProfissionalPorId(profissionais, partes[0]) != null) {
-                    System.out.println(
-                            "Profissional duplicado em profissionais.csv: "
-                            + linha);
+                    System.out.println("Profissional duplicado em profissionais.csv: "+ linha);
                     continue;
                 }
 
                 double percentualComissao = Double.parseDouble(partes[6]);
-                Profissional profissional = new Profissional(
-                        partes[0], partes[1], partes[2], partes[3], partes[4],
-                        partes[5], percentualComissao);
+                Profissional profissional = new Profissional(partes[0], partes[1], partes[2], partes[3], partes[4],partes[5], percentualComissao);
                 profissionais.add(profissional);
             } catch (IllegalArgumentException e) {
                 System.out.println(
@@ -351,16 +308,12 @@ public class EstudioArquivo {
                 }
 
                 if (buscarProcedimentoPorId(procedimentos, partes[0]) != null) {
-                    System.out.println(
-                            "Procedimento duplicado em tatuagem.csv: " + linha);
+                    System.out.println( "Procedimento duplicado em tatuagem.csv: " + linha);
                     continue;
                 }
 
-                if (!partes[8].equalsIgnoreCase("true")
-                        && !partes[8].equalsIgnoreCase("false")) {
-                    System.out.println(
-                            "Valor inválido para Colorida em tatuagem.csv: "
-                            + linha);
+                if (!partes[8].equalsIgnoreCase("true") && !partes[8].equalsIgnoreCase("false")) {
+                    System.out.println("Valor inválido para Colorida em tatuagem.csv: " + linha);
                     continue;
                 }
 
@@ -391,18 +344,14 @@ public class EstudioArquivo {
                 }
 
                 if (buscarProcedimentoPorId(procedimentos, partes[0]) != null) {
-                    System.out.println(
-                            "Procedimento duplicado em piercing.csv: " + linha);
+                    System.out.println("Procedimento duplicado em piercing.csv: " + linha);
                     continue;
                 }
 
                 double valorBase = Double.parseDouble(partes[3]);
-                Duration duracaoEstimada
-                        = Duration.ofMinutes(Long.parseLong(partes[4]));
+                Duration duracaoEstimada = Duration.ofMinutes(Long.parseLong(partes[4]));
                 double valorJoia = Double.parseDouble(partes[7]);
-                Piercing piercing = new Piercing(
-                        partes[0], partes[2], valorBase, duracaoEstimada,
-                        valorJoia);
+                Piercing piercing = new Piercing(partes[0], partes[2], valorBase, duracaoEstimada, valorJoia);
                 procedimentos.add(piercing);
             } catch (IllegalArgumentException e) {
                 System.out.println("Dados inválidos em piercing.csv: " + linha);
@@ -423,17 +372,13 @@ public class EstudioArquivo {
                 }
 
                 if (buscarProcedimentoPorId(procedimentos, partes[0]) != null) {
-                    System.out.println(
-                            "Procedimento duplicado em retoque.csv: " + linha);
+                    System.out.println("Procedimento duplicado em retoque.csv: " + linha);
                     continue;
                 }
 
                 double valorBase = Double.parseDouble(partes[3]);
-                Duration duracaoEstimada
-                        = Duration.ofMinutes(Long.parseLong(partes[4]));
-                Retoque retoque = new Retoque(
-                        partes[0], partes[2], valorBase, duracaoEstimada,
-                        partes[7]);
+                Duration duracaoEstimada = Duration.ofMinutes(Long.parseLong(partes[4]));
+                Retoque retoque = new Retoque( partes[0], partes[2], valorBase, duracaoEstimada, partes[7]);
                 procedimentos.add(retoque);
             } catch (IllegalArgumentException e) {
                 System.out.println("Dados inválidos em retoque.csv: " + linha);
@@ -441,10 +386,7 @@ public class EstudioArquivo {
         }
     }
 
-    private void carregarAgendamentos(
-            ArrayList<Cliente> clientes,
-            ArrayList<Profissional> profissionais,
-            ArrayList<Agendamento> agendamentos) {
+    private void carregarAgendamentos(ArrayList<Cliente> clientes, ArrayList<Profissional> profissionais, ArrayList<Agendamento> agendamentos) {
         ArrayList<String> linhas = lerLinhasCsv(caminhoAgendamentosCsv);
         for (int i = 1; i < linhas.size(); i++) {
             String linha = linhas.get(i);
@@ -452,53 +394,40 @@ public class EstudioArquivo {
 
             try {
                 if (partes.length != 7) {
-                    System.out.println(
-                            "Linha inválida em agendamentos.csv: " + linha);
+                    System.out.println("Linha inválida em agendamentos.csv: " + linha);
                     continue;
                 }
 
                 if (buscarAgendamentoPorId(agendamentos, partes[0]) != null) {
-                    System.out.println(
-                            "Agendamento duplicado em agendamentos.csv: "
-                            + linha);
+                    System.out.println("Agendamento duplicado em agendamentos.csv: " + linha);
                     continue;
                 }
 
                 Cliente cliente = buscarClientePorId(clientes, partes[1]);
-                Profissional profissional
-                        = buscarProfissionalPorId(profissionais, partes[2]);
+                Profissional profissional = buscarProfissionalPorId(profissionais, partes[2]);
 
                 if (cliente == null || profissional == null) {
-                    System.out.println(
-                            "Cliente ou profissional não encontrado em "
-                            + "agendamentos.csv: " + linha);
+                    System.out.println("Cliente ou profissional não encontrado em agendamentos.csv: " + linha);
                     continue;
                 }
 
                 LocalDateTime inicio = LocalDateTime.parse(partes[3]);
                 Duration duracao = Duration.parse(partes[4]);
                 double valorCombinado = Double.parseDouble(partes[5]);
-                StatusAgendamento status
-                        = StatusAgendamento.valueOf(partes[6]);
-                Agendamento agendamento = new Agendamento(
-                        partes[0], cliente, profissional, inicio, duracao,
-                        valorCombinado, status);
+                StatusAgendamento status = StatusAgendamento.valueOf(partes[6]);
+                Agendamento agendamento = new Agendamento(partes[0], cliente, profissional, inicio, duracao, valorCombinado, status);
                 agendamentos.add(agendamento);
 
                 if (status == StatusAgendamento.AGENDADO) {
-                    adicionarNaAgenda(
-                            profissional.getAgenda(), agendamento);
+                    adicionarNaAgenda(profissional.getAgenda(), agendamento);
                 }
             } catch (DateTimeParseException | IllegalArgumentException e) {
-                System.out.println(
-                        "Dados inválidos em agendamentos.csv: " + linha);
+                System.out.println("Dados inválidos em agendamentos.csv: " + linha);
             }
         }
     }
 
-    private void carregarSessoes(
-            ArrayList<Agendamento> agendamentos,
-            ArrayList<Sessao> sessoes) {
+    private void carregarSessoes(ArrayList<Agendamento> agendamentos, ArrayList<Sessao> sessoes) {
         ArrayList<String> linhas = lerLinhasCsv(caminhoSessoesCsv);
         for (int i = 1; i < linhas.size(); i++) {
             String linha = linhas.get(i);
@@ -511,27 +440,21 @@ public class EstudioArquivo {
                 }
 
                 if (buscarSessaoPorId(sessoes, partes[0]) != null) {
-                    System.out.println(
-                            "Sessão duplicada em sessoes.csv: " + linha);
+                    System.out.println("Sessão duplicada em sessoes.csv: " + linha);
                     continue;
                 }
 
-                Agendamento agendamento
-                        = buscarAgendamentoPorId(agendamentos, partes[1]);
+                Agendamento agendamento = buscarAgendamentoPorId(agendamentos, partes[1]);
 
                 if (agendamento == null) {
-                    System.out.println(
-                            "Agendamento não encontrado em sessoes.csv: "
-                            + linha);
+                    System.out.println("Agendamento não encontrado em sessoes.csv: " + linha);
                     continue;
                 }
 
                 LocalDateTime realizadoEm = LocalDateTime.parse(partes[2]);
                 double valorMateriais = Double.parseDouble(partes[3]);
                 double descontoPercentual = Double.parseDouble(partes[4]);
-                Sessao sessao = new Sessao(
-                        partes[0], agendamento, realizadoEm, valorMateriais,
-                        descontoPercentual, partes[5]);
+                Sessao sessao = new Sessao(partes[0], agendamento, realizadoEm, valorMateriais, descontoPercentual, partes[5]);
                 sessoes.add(sessao);
             } catch (DateTimeParseException | IllegalArgumentException e) {
                 System.out.println("Dados inválidos em sessoes.csv: " + linha);
@@ -539,9 +462,7 @@ public class EstudioArquivo {
         }
     }
 
-    private void carregarItensSessao(
-            ArrayList<Sessao> sessoes,
-            ArrayList<Procedimento> procedimentos) {
+    private void carregarItensSessao(ArrayList<Sessao> sessoes, ArrayList<Procedimento> procedimentos) {
         ArrayList<String> linhas = lerLinhasCsv(caminhoItensSessaoCsv);
         for (int i = 1; i < linhas.size(); i++) {
             String linha = linhas.get(i);
@@ -549,50 +470,38 @@ public class EstudioArquivo {
 
             try {
                 if (partes.length != 5) {
-                    System.out.println(
-                            "Linha inválida em itens_sessao.csv: " + linha);
+                    System.out.println("Linha inválida em itens_sessao.csv: " + linha);
                     continue;
                 }
 
                 Sessao sessao = buscarSessaoPorId(sessoes, partes[1]);
 
                 if (sessao == null) {
-                    System.out.println(
-                            "Sessão não encontrada em itens_sessao.csv: "
-                            + linha);
+                    System.out.println("Sessão não encontrada em itens_sessao.csv: " + linha);
                     continue;
                 }
 
                 if (existeItemSessao(sessao, partes[0])) {
-                    System.out.println(
-                            "Item duplicado em itens_sessao.csv: " + linha);
+                    System.out.println("Item duplicado em itens_sessao.csv: " + linha);
                     continue;
                 }
 
-                Procedimento procedimento
-                        = buscarProcedimentoPorId(procedimentos, partes[2]);
+                Procedimento procedimento = buscarProcedimentoPorId(procedimentos, partes[2]);
 
                 if (procedimento == null) {
-                    System.out.println(
-                            "Procedimento não encontrado em itens_sessao.csv: "
-                            + linha);
+                    System.out.println("Procedimento não encontrado em itens_sessao.csv: " + linha);
                     continue;
                 }
 
-                ItemSessao item = new ItemSessao(
-                        partes[0], procedimento, Integer.parseInt(partes[3]),
-                        Double.parseDouble(partes[4]));
+                ItemSessao item = new ItemSessao(partes[0], procedimento, Integer.parseInt(partes[3]), Double.parseDouble(partes[4]));
                 sessao.adicionarItem(item);
             } catch (IllegalArgumentException e) {
-                System.out.println(
-                        "Dados inválidos em itens_sessao.csv: " + linha);
+                System.out.println("Dados inválidos em itens_sessao.csv: " + linha);
             }
         }
     }
 
-    private void carregarRetornos(
-            ArrayList<Sessao> sessoes,
-            ArrayList<Retorno> retornos) {
+    private void carregarRetornos(ArrayList<Sessao> sessoes, ArrayList<Retorno> retornos) {
         ArrayList<String> linhas = lerLinhasCsv(caminhoRetornosCsv);
         for (int i = 1; i < linhas.size(); i++) {
             String linha = linhas.get(i);
@@ -605,30 +514,25 @@ public class EstudioArquivo {
                 }
 
                 if (buscarRetornoPorId(retornos, partes[0]) != null) {
-                    System.out.println(
-                            "Retorno duplicado em retornos.csv: " + linha);
+                    System.out.println("Retorno duplicado em retornos.csv: " + linha);
                     continue;
                 }
 
                 Sessao sessao = buscarSessaoPorId(sessoes, partes[1]);
 
                 if (sessao == null) {
-                    System.out.println(
-                            "Sessão não encontrada em retornos.csv: " + linha);
+                    System.out.println("Sessão não encontrada em retornos.csv: " + linha);
                     continue;
                 }
 
                 LocalDateTime inicio = LocalDateTime.parse(partes[2]);
                 Duration duracao = Duration.parse(partes[3]);
-                StatusAgendamento status
-                        = StatusAgendamento.valueOf(partes[4]);
-                Retorno retorno = new Retorno(
-                        partes[0], sessao, inicio, duracao, status);
+                StatusAgendamento status = StatusAgendamento.valueOf(partes[4]);
+                Retorno retorno = new Retorno(partes[0], sessao, inicio, duracao, status);
                 retornos.add(retorno);
 
                 if (status == StatusAgendamento.AGENDADO) {
-                    Profissional profissional = sessao.getAgendamento()
-                            .getProfissional();
+                    Profissional profissional = sessao.getAgendamento().getProfissional();
                     adicionarNaAgenda(profissional.getAgenda(), retorno);
                 }
             } catch (DateTimeParseException | IllegalArgumentException e) {
@@ -637,9 +541,7 @@ public class EstudioArquivo {
         }
     }
 
-    private void carregarOrcamentos(
-            ArrayList<Cliente> clientes,
-            ArrayList<Orcamento> orcamentos) {
+    private void carregarOrcamentos(ArrayList<Cliente> clientes, ArrayList<Orcamento> orcamentos) {
         ArrayList<String> linhas = lerLinhasCsv(caminhoOrcamentosCsv);
         for (int i = 1; i < linhas.size(); i++) {
             String linha = linhas.get(i);
@@ -647,34 +549,28 @@ public class EstudioArquivo {
 
             try {
                 if (partes.length != 6) {
-                    System.out.println(
-                            "Linha inválida em orcamentos.csv: " + linha);
+                    System.out.println("Linha inválida em orcamentos.csv: " + linha);
                     continue;
                 }
 
                 if (buscarOrcamentoPorId(orcamentos, partes[0]) != null) {
-                    System.out.println(
-                            "Orçamento duplicado em orcamentos.csv: " + linha);
+                    System.out.println("Orçamento duplicado em orcamentos.csv: " + linha);
                     continue;
                 }
 
                 Cliente cliente = buscarClientePorId(clientes, partes[1]);
 
                 if (cliente == null) {
-                    System.out.println(
-                            "Cliente não encontrado em orcamentos.csv: "
-                            + linha);
+                    System.out.println("Cliente não encontrado em orcamentos.csv: " + linha);
                     continue;
                 }
 
                 LocalDate criadoEm = LocalDate.parse(partes[2]);
                 LocalDate validade = LocalDate.parse(partes[3]);
                 double descontoPercentual = Double.parseDouble(partes[4]);
-                StatusOrcamento status
-                        = StatusOrcamento.valueOf(partes[5]);
-                Orcamento orcamento = new Orcamento(
-                        partes[0], cliente, criadoEm, validade,
-                        descontoPercentual, status);
+                StatusOrcamento status = StatusOrcamento.valueOf(partes[5]);
+                Orcamento orcamento = new Orcamento(partes[0], cliente, criadoEm, validade, descontoPercentual, status);
+                orcamento.verificarVencimento();
                 orcamentos.add(orcamento);
             } catch (DateTimeParseException | IllegalArgumentException e) {
                 System.out.println("Dados inválidos em orcamentos.csv: " + linha);
@@ -682,9 +578,7 @@ public class EstudioArquivo {
         }
     }
 
-    private void carregarItensOrcamento(
-            ArrayList<Orcamento> orcamentos,
-            ArrayList<Procedimento> procedimentos) {
+    private void carregarItensOrcamento(ArrayList<Orcamento> orcamentos, ArrayList<Procedimento> procedimentos) {
         ArrayList<String> linhas = lerLinhasCsv(caminhoItensOrcamentoCsv);
         for (int i = 1; i < linhas.size(); i++) {
             String linha = linhas.get(i);
@@ -692,44 +586,33 @@ public class EstudioArquivo {
 
             try {
                 if (partes.length != 5) {
-                    System.out.println(
-                            "Linha inválida em itens_orcamento.csv: " + linha);
+                    System.out.println("Linha inválida em itens_orcamento.csv: " + linha);
                     continue;
                 }
 
-                Orcamento orcamento
-                        = buscarOrcamentoPorId(orcamentos, partes[1]);
+                Orcamento orcamento = buscarOrcamentoPorId(orcamentos, partes[1]);
 
                 if (orcamento == null) {
-                    System.out.println(
-                            "Orçamento não encontrado em itens_orcamento.csv: "
-                            + linha);
+                    System.out.println("Orçamento não encontrado em itens_orcamento.csv: " + linha);
                     continue;
                 }
 
                 if (existeItemOrcamento(orcamento, partes[0])) {
-                    System.out.println(
-                            "Item duplicado em itens_orcamento.csv: " + linha);
+                    System.out.println("Item duplicado em itens_orcamento.csv: " + linha);
                     continue;
                 }
 
-                Procedimento procedimento
-                        = buscarProcedimentoPorId(procedimentos, partes[2]);
+                Procedimento procedimento = buscarProcedimentoPorId(procedimentos, partes[2]);
 
                 if (procedimento == null) {
-                    System.out.println(
-                            "Procedimento não encontrado em "
-                            + "itens_orcamento.csv: " + linha);
+                    System.out.println("Procedimento não encontrado em itens_orcamento.csv: " + linha);
                     continue;
                 }
 
-                ItemOrcamento item = new ItemOrcamento(
-                        partes[0], procedimento, Integer.parseInt(partes[3]),
-                        Double.parseDouble(partes[4]));
+                ItemOrcamento item = new ItemOrcamento(partes[0], procedimento, Integer.parseInt(partes[3]), Double.parseDouble(partes[4]));
                 orcamento.adicionarItemCarregado(item);
             } catch (IllegalArgumentException e) {
-                System.out.println(
-                        "Dados inválidos em itens_orcamento.csv: " + linha);
+                System.out.println("Dados inválidos em itens_orcamento.csv: " + linha);
             }
         }
     }
@@ -738,13 +621,11 @@ public class EstudioArquivo {
         try {
             agenda.adicionar(agendavel);
         } catch (ConflitoHorarioException e) {
-            System.out.println("Conflito de horário ao reconstruir a agenda: "
-                    + e.getMessage());
+            System.out.println("Conflito de horário ao reconstruir a agenda: " + e.getMessage());
         }
     }
 
-    private Cliente buscarClientePorId(
-            ArrayList<Cliente> clientes, String id) {
+    private Cliente buscarClientePorId(ArrayList<Cliente> clientes, String id) {
         for (Cliente cliente : clientes) {
             if (cliente.getId().equals(id)) {
                 return cliente;
@@ -754,8 +635,7 @@ public class EstudioArquivo {
         return null;
     }
 
-    private Profissional buscarProfissionalPorId(
-            ArrayList<Profissional> profissionais, String id) {
+    private Profissional buscarProfissionalPorId(ArrayList<Profissional> profissionais, String id) {
         for (Profissional profissional : profissionais) {
             if (profissional.getId().equals(id)) {
                 return profissional;
@@ -765,8 +645,7 @@ public class EstudioArquivo {
         return null;
     }
 
-    private Procedimento buscarProcedimentoPorId(
-            ArrayList<Procedimento> procedimentos, String id) {
+    private Procedimento buscarProcedimentoPorId(ArrayList<Procedimento> procedimentos, String id) {
         for (Procedimento procedimento : procedimentos) {
             if (procedimento.getId().equals(id)) {
                 return procedimento;
@@ -776,8 +655,7 @@ public class EstudioArquivo {
         return null;
     }
 
-    private Agendamento buscarAgendamentoPorId(
-            ArrayList<Agendamento> agendamentos, String id) {
+    private Agendamento buscarAgendamentoPorId(ArrayList<Agendamento> agendamentos, String id) {
         for (Agendamento agendamento : agendamentos) {
             if (agendamento.getId().equals(id)) {
                 return agendamento;
@@ -797,8 +675,7 @@ public class EstudioArquivo {
         return null;
     }
 
-    private Orcamento buscarOrcamentoPorId(
-            ArrayList<Orcamento> orcamentos, String id) {
+    private Orcamento buscarOrcamentoPorId(ArrayList<Orcamento> orcamentos, String id) {
         for (Orcamento orcamento : orcamentos) {
             if (orcamento.getId().equals(id)) {
                 return orcamento;
@@ -808,8 +685,7 @@ public class EstudioArquivo {
         return null;
     }
 
-    private Retorno buscarRetornoPorId(
-            ArrayList<Retorno> retornos, String id) {
+    private Retorno buscarRetornoPorId(ArrayList<Retorno> retornos, String id) {
         for (Retorno retorno : retornos) {
             if (retorno.getId().equals(id)) {
                 return retorno;
@@ -845,8 +721,7 @@ public class EstudioArquivo {
         try {
             linhas.addAll(Files.readAllLines(caminho, StandardCharsets.UTF_8));
         } catch (IOException e) {
-            System.out.println("Erro ao carregar " + caminho + ": "
-                    + e.getMessage());
+            System.out.println("Erro ao carregar " + caminho + ": " + e.getMessage());
         }
 
         return linhas;
@@ -865,8 +740,7 @@ public class EstudioArquivo {
                 );
             }
         } catch (IOException e) {
-            System.out.println("Erro ao criar " + caminho + ": "
-                    + e.getMessage());
+            System.out.println("Erro ao criar " + caminho + ": " + e.getMessage());
         }
     }
 
@@ -881,13 +755,11 @@ public class EstudioArquivo {
                     StandardOpenOption.APPEND
             );
         } catch (IOException e) {
-            System.out.println("Erro ao salvar " + caminho + ": "
-                    + e.getMessage());
+            System.out.println("Erro ao salvar " + caminho + ": " + e.getMessage());
         }
     }
 
-    private void escreverCsv(
-            Path caminho, String cabecalho, ArrayList<String> linhas) {
+    private void escreverCsv(Path caminho, String cabecalho, ArrayList<String> linhas) {
         ArrayList<String> conteudo = new ArrayList<>();
         conteudo.add(cabecalho);
         conteudo.addAll(linhas);
@@ -896,8 +768,7 @@ public class EstudioArquivo {
             Files.createDirectories(caminho.getParent());
             Files.write(caminho, conteudo, StandardCharsets.UTF_8);
         } catch (IOException e) {
-            System.out.println("Erro ao salvar " + caminho + ": "
-                    + e.getMessage());
+            System.out.println("Erro ao salvar " + caminho + ": " + e.getMessage());
         }
     }
 }

@@ -135,7 +135,7 @@ direction TB
         +getTotal() double
         +aprovar() void
         +recusar() void
-        +isVencido() boolean
+        +verificarVencimento() void
     }
 
     class ItemOrcamento {
@@ -194,11 +194,6 @@ direction TB
     +recarregarDados() void
     }
 
-class ValidadorAgendamento {
-+validar(Agendavel agendavel, ArrayList~Agendavel~ agendaveis) void
-+verificarConflito(Agendavel agendavel, ArrayList~Agendavel~ agendaveis) boolean
-}
-
 class Relatorios {
 +sessoesDoCliente(String clienteId) List
 +sessoesDoProfissional(String profissionalId) List
@@ -255,7 +250,6 @@ class OperacaoInvalidaException
 
 %% Todas herdam diretamente de java.lang.Exception
 
-Agenda --> ValidadorAgendamento : utiliza
 Relatorios --> Estudio : consulta
 Relatorios --> ResumoProcedimento : produz
 Menu --> Relatorios : utiliza

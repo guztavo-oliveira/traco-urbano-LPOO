@@ -13,8 +13,14 @@ public class Agenda {
     }
 
     public void adicionar(Agendavel agendavel) throws ConflitoHorarioException {
-        ValidadorAgendamento validador = new ValidadorAgendamento();
-        validador.validar(agendavel, agendaveis);
+        if (agendavel == null) {
+            throw new IllegalArgumentException("O horário do atendimento é obrigatório.");
+        }
+
+        if (verificarConflito(agendavel.getInicio(), agendavel.getDuracao())) {
+            throw new ConflitoHorarioException("Já existe um atendimento nesse horário para o profissional.");
+        }
+
         agendaveis.add(agendavel);
     }
 
@@ -22,7 +28,7 @@ public class Agenda {
         agendaveis.remove(agendavel);
     }
 
-    public ArrayList<Agendavel> consultarPorData(LocalDate data) {
+    public ArrayList<Agendavel> consultarPorData(LocalDate data) {//TODO remover
         ArrayList<Agendavel> resultados = new ArrayList<>();
 
         for (Agendavel agendavel : agendaveis) {
@@ -34,41 +40,27 @@ public class Agenda {
     }
 
     public boolean verificarDisponibilidade(LocalDateTime inicio, Duration duracao) {
-        Agendavel horarioDesejado = new HorarioDaAgenda(inicio, duracao);
-        ValidadorAgendamento validador = new ValidadorAgendamento();
-        return !validador.verificarConflito(horarioDesejado, agendaveis);
+        if (inicio == null || duracao == null || duracao.isNegative() || duracao.isZero()) {
+            throw new IllegalArgumentException("Horário inválido.");
+        }
+
+        return !verificarConflito(inicio, duracao);
     }
 
-    public ArrayList<Agendavel> getAgendaveis() {
-        return new ArrayList<>(agendaveis);
-    }
+    private boolean verificarConflito(LocalDateTime inicio, Duration duracao) {
+        for (Agendavel existente : agendaveis) {
+            boolean iniciaAntesDoFim = inicio.isBefore(existente.getInicio().plus(existente.getDuracao()));
+            boolean terminaDepoisDoInicio = inicio.plus(duracao).isAfter(existente.getInicio());
 
-    private static class HorarioDaAgenda implements Agendavel {
-        private LocalDateTime inicio;
-        private Duration duracao;
-
-        public HorarioDaAgenda(LocalDateTime inicio, Duration duracao) {
-            if (inicio == null || duracao == null || duracao.isNegative()
-                    || duracao.isZero()) {
-                throw new IllegalArgumentException("Horário inválido.");
+            if (iniciaAntesDoFim && terminaDepoisDoInicio) {
+                return true;
             }
-
-            this.inicio = inicio;
-            this.duracao = duracao;
         }
 
-        @Override
-        public LocalDateTime getInicio() {
-            return inicio;
-        }
-
-        @Override
-        public Duration getDuracao() {
-            return duracao;
-        }
-
-        @Override
-        public void cancelar() {
-        }
+        return false;
     }
+
+    public ArrayList<Agendavel> getAgendaveis() { //TODO remover
+        return new ArrayList<>(agendaveis);
+    } //TODO remover
 }
