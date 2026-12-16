@@ -1,4 +1,4 @@
-# 🖋️ Traço Urbano — Sistema de Gestão de Estúdio
+# 🖋️ Traço Urbano — Sistema de Gestão de Estúdio de Tatuagem e Piercing
 
 > Aplicação de terminal em Java para gerenciar clientes, profissionais, procedimentos, agendamentos, sessões, orçamentos e retornos de um estúdio de tatuagem e piercing.
 
@@ -7,7 +7,7 @@
 ![Dependências](https://img.shields.io/badge/depend%C3%AAncias-externas%3A%20nenhuma-success)
 ![Persistência](https://img.shields.io/badge/persist%C3%AAncia-CSV-6DB33F?logo=files&logoColor=white)
 
-Projeto acadêmico desenvolvido para a disciplina de **Laboratório de Programação Orientada a Objetos (LPOO)** do curso de **Tecnologia em Sistemas para Internet (TSI)**.
+Projeto acadêmico desenvolvido para a disciplina de **Linguagem de Programação Orientada a Objetos (LPOO)** do curso de **Tecnologia em Sistemas para Internet (SSI)** do **IFRS (Instituto Federal de Educação, Ciência e Tecnologia do Rio Grande do Sul)**
 
 ---
 
