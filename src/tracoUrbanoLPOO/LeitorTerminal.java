@@ -35,23 +35,6 @@ public class LeitorTerminal {
         }
     }
 
-    public Double lerDouble(String mensagem) {
-        while (true) {
-            System.out.print(mensagem);
-            String entrada = scanner.nextLine().trim().replace(",", ".");
-
-            if (entrada.equals("0")) {
-                return null;
-            }
-
-            try {
-                return Double.parseDouble(entrada);
-            } catch (NumberFormatException e) {
-                System.out.println("Informe um valor numérico válido!");
-            }
-        }
-    }
-
     public Double lerDoubleComZeroPadrao(String mensagem) {
         while (true) {
             System.out.print(mensagem);

@@ -53,10 +53,6 @@ public class Retorno implements Agendavel {
         return status;
     }
 
-    public LocalDateTime getFim() {
-        return inicio.plus(duracao);
-    }
-
     @Override
     public void cancelar() {
         if (status == StatusAgendamento.CONCLUIDO) {

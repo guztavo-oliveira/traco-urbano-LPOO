@@ -111,6 +111,8 @@ Datas são lidas e exibidas no formato `dd/MM/yyyy` e data/hora em `dd/MM/yyyy H
 
 ## 🗂️ Modelo de domínio
 
+> Diagrama completo de classes, com atributos, métodos e serviços, em [`Diagrama.md`](Diagrama.md).
+
 ```mermaid
 classDiagram
     class Pessoa {
@@ -125,7 +127,6 @@ classDiagram
 
     class Cliente {
         -LocalDate dataNascimento
-        +getIdade() int
     }
 
     class Profissional {

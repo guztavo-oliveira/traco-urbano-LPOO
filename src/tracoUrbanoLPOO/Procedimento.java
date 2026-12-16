@@ -24,10 +24,6 @@ public abstract class Procedimento {
 		return id;
 	}
 
-	public void setId(String id) {
-		this.id = id;
-	}
-
 	public String getNome() {
 		return nome;
 	}
@@ -36,25 +32,8 @@ public abstract class Procedimento {
 		return valorBase;
 	}
 
-	public void setValorBase(double valorBase) { //TODO remover
-		if (valorBase < 0) {
-			throw new IllegalArgumentException("O valor base não pode ser negativo.");
-		}
-
-		this.valorBase = valorBase;
-	}
-
 	public Duration getDuracaoEstimada() {
 		return duracaoEstimada;
-	}
-
-	public void setDuracaoEstimada(Duration duracaoEstimada) {//TODO remover
-		if (duracaoEstimada == null || duracaoEstimada.isNegative()
-				|| duracaoEstimada.isZero()) {
-			throw new IllegalArgumentException("A duração estimada deve ser positiva.");
-		}
-
-		this.duracaoEstimada = duracaoEstimada;
 	}
 
 	public String gerarLinhaArquivo() {

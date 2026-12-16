@@ -31,11 +31,6 @@ public class Profissional extends Pessoa {
         return especialidade;
     }
 
-    @Override
-    public String getPapel() {
-        return "Profissional";
-    }
-
     public double getPercentualComissao() {
         return percentualComissao;
     }
@@ -51,14 +46,4 @@ public class Profissional extends Pessoa {
     public String gerarLinhaArquivo() {
         return super.gerarLinhaArquivo() + ";" + especialidade + ";" + percentualComissao;
     }
-
-    @Override
-    public void exibirInformacoes() {
-        System.out.println("Nome: " + getNome());
-        System.out.println("CPF: " + getCpf());
-        System.out.println("Telefone: " + getTelefone());
-        System.out.println("Email: " + getEmail());
-        System.out.println("Especialidade: " + especialidade);
-    }
-    
 }

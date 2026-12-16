@@ -66,39 +66,6 @@ public class Estudio {
         arquivoDados.salvarProcedimento(procedimento);
     }
 
-    public Cliente buscarCliente(String id) //TODO remover
-            throws RegistroNaoEncontradoException {
-        Cliente cliente = buscarClientePorId(id);
-
-        if (cliente == null) {
-            throw new RegistroNaoEncontradoException("Cliente não encontrado.");
-        }
-
-        return cliente;
-    }
-
-    public Profissional buscarProfissional(String id) //TODO remover
-            throws RegistroNaoEncontradoException {
-        Profissional profissional = buscarProfissionalPorId(id);
-
-        if (profissional == null) {
-            throw new RegistroNaoEncontradoException("Profissional não encontrado.");
-        }
-
-        return profissional;
-    }
-
-    public Procedimento buscarProcedimento(String id)//TODO remover
-            throws RegistroNaoEncontradoException {
-        Procedimento procedimento = buscarProcedimentoPorId(id);
-
-        if (procedimento == null) {
-            throw new RegistroNaoEncontradoException( "Procedimento não encontrado.");
-        }
-
-        return procedimento;
-    }
-
     public Agendamento buscarAgendamento(String id) throws RegistroNaoEncontradoException {
         Agendamento agendamento = buscarAgendamentoPorId(id);
 

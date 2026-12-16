@@ -35,10 +35,6 @@ public class ItemSessao {
         return quantidade;
     }
 
-    public double getValorUnitario() {
-        return valorUnitario;
-    } //TODO remover
-
     public double getSubtotal() {
         return quantidade * valorUnitario;
     }

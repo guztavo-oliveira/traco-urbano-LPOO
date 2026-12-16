@@ -44,25 +44,6 @@ public class Agendamento implements Agendavel {
         return profissional;
     }
 
-    public LocalDateTime getFim() {
-        return inicio.plus(duracao);
-    }
-
-    public boolean conflitaCom(Agendavel outroAgendavel) {//TODO remover
-        return inicio.isBefore(outroAgendavel.getInicio().plus(outroAgendavel.getDuracao()))
-                && getFim().isAfter(outroAgendavel.getInicio());
-    }
-
-    public Duration getTempoRestante() {//TODO remover
-        Duration restante = Duration.between(LocalDateTime.now(), inicio);
-
-        if (restante.isNegative()) {
-            return Duration.ZERO;
-        }
-
-        return restante;
-    }
-
     public LocalDateTime getInicio() {
         return inicio;
     }

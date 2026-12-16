@@ -19,10 +19,6 @@ public class Piercing extends Procedimento {
         this.valorJoia = valorJoia;
     }
 
-    public double getValorJoia() {
-        return valorJoia;
-    } //TODO remover
-
     @Override
     public double calcularValor() {
         return getValorBase() + valorJoia;

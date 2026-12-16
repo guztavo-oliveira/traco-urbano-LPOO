@@ -1,7 +1,6 @@
 package tracoUrbanoLPOO;
 
 import java.time.Duration;
-import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 
@@ -28,17 +27,6 @@ public class Agenda {
         agendaveis.remove(agendavel);
     }
 
-    public ArrayList<Agendavel> consultarPorData(LocalDate data) {//TODO remover
-        ArrayList<Agendavel> resultados = new ArrayList<>();
-
-        for (Agendavel agendavel : agendaveis) {
-            if (agendavel.getInicio().toLocalDate().equals(data)) {
-                resultados.add(agendavel);
-            }
-        }
-        return resultados;
-    }
-
     public boolean verificarDisponibilidade(LocalDateTime inicio, Duration duracao) {
         if (inicio == null || duracao == null || duracao.isNegative() || duracao.isZero()) {
             throw new IllegalArgumentException("Horário inválido.");
@@ -59,8 +47,4 @@ public class Agenda {
 
         return false;
     }
-
-    public ArrayList<Agendavel> getAgendaveis() { //TODO remover
-        return new ArrayList<>(agendaveis);
-    } //TODO remover
 }

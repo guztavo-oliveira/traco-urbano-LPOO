@@ -45,18 +45,6 @@ public class Sessao {
         return realizadoEm;
     }
 
-    public double getValorMateriais() {
-        return valorMateriais;
-    }
-
-    public double getDescontoPercentual() {
-        return descontoPercentual;
-    }
-
-    public String getObservacoes() {
-        return observacoes;
-    }
-
     public void adicionarItem(ItemSessao item) {
         if (item == null) {
             throw new IllegalArgumentException("O item da sessão é obrigatório.");

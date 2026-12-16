@@ -1,8 +1,6 @@
 package tracoUrbanoLPOO;
 
 import java.time.LocalDate;
-import java.time.Period;
-import java.time.temporal.ChronoUnit;
 import java.util.UUID;
 
 public class Cliente extends Pessoa {
@@ -23,24 +21,6 @@ public class Cliente extends Pessoa {
 
     public LocalDate getDataNascimento() {
         return dataNascimento;
-    }
-
-    public int getIdade() {
-        return Period.between(dataNascimento, LocalDate.now()).getYears();
-    } //TODO remover
-
-    @Override
-    public String getPapel() {
-        return "Cliente";
-    }
-
-    @Override
-    public void exibirInformacoes() {
-        System.out.println("Nome: " + getNome());
-        System.out.println("CPF: " + getCpf());
-        System.out.println("Email: " + getEmail());
-        System.out.println("Telefone: " + getTelefone());
-        System.out.println("Data de Nascimento: " + dataNascimento);
     }
 
     public String gerarLinhaArquivo() {

@@ -21,14 +21,6 @@ public class Tatuagem extends Procedimento {
         this.colorida = colorida;
     }
 
-    public double getTamanhoCm() {
-        return tamanhoCm;
-    } //TODO remover
-
-    public boolean isColorida() {
-        return colorida;
-    } //TODO remover
-
     @Override
     public double calcularValor() {
         if (colorida) {

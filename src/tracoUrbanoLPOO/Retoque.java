@@ -19,10 +19,6 @@ public class Retoque extends Procedimento {
         this.descricao = descricao;
     }
 
-    public String getDescricao() {
-        return descricao;
-    }
-
     @Override
     public double calcularValor() {
         return getValorBase();
